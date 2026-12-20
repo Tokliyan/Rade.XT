@@ -36,6 +36,7 @@ GitHub Actions (free cron)
 | `main.py` | The single-tick runner GitHub Actions calls on a schedule |
 | `daily_digest.py`, `fundamentals.py` | Daily AI digest + company numbers for the dashboard (v3) |
 | `.github/workflows/trading-bot.yml` | The free scheduler — runs all 3 agents every 30 min |
+| `.github/workflows/heartbeat.yml` | Starts `trading-bot.yml` on every :00 and :30, because GitHub's own cron only fires a few times a day |
 | `supabase_schema.sql` | Run once in Supabase to create the two tables |
 | `dashboard.html` | Standalone check-in page — deploy on Netlify like leadlensai |
 

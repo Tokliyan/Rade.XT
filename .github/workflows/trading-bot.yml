@@ -11,6 +11,13 @@ on:
     - cron: "*/15 * * * *"
   workflow_dispatch: {}   # adds a manual "Run workflow" button in the Actions tab
 
+# Heartbeat (heartbeat.yml) also starts this every 30 minutes, because GitHub
+# only fires the cron above a few times a day. One run at a time, so two
+# starts close together queue up instead of both trading off the same state.
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
 jobs:
   run-agents:
     runs-on: ubuntu-latest

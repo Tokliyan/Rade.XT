@@ -1,0 +1,56 @@
+name: Heartbeat
+
+# Why this exists: GitHub only starts scheduled (cron) runs when it has spare
+# capacity, so trading-bot.yml's "every 15 minutes" was really landing about
+# 3 times a day. This workflow keeps one job running that starts the Trading
+# Bot workflow on every :00 and :30 itself, then hands over to a fresh copy of
+# itself just before GitHub's 6-hour job limit. Starting a workflow with the
+# built-in GITHUB_TOKEN is free and needs no extra secret or account
+# (public repo = free Actions minutes).
+#
+# It only presses "Run workflow" on trading-bot.yml. It does not change any
+# agent, setting, secret or the paper/live switches.
+#
+# The cron below is only a safety net: if the chain ever breaks (GitHub
+# outage, a cancelled run), the next cron run starts it again. The
+# concurrency group keeps it to one heartbeat at a time.
+#
+# To stop it: Actions tab -> Heartbeat -> "..." -> Disable workflow.
+
+on:
+  workflow_dispatch: {}
+  schedule:
+    - cron: "17 */3 * * *"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: heartbeat
+  cancel-in-progress: false
+
+jobs:
+  beat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - name: Start the Trading Bot on every :00 and :30 for about 5.5 hours
+        run: |
+          end=$(( $(date +%s) + 330*60 ))
+          while :; do
+            echo "$(date -u +%H:%M:%S) starting Trading Bot"
+            gh api -X POST "repos/$REPO/actions/workflows/trading-bot.yml/dispatches" -f ref=main \
+              || echo "::warning::could not start Trading Bot this time"
+            now=$(date +%s)
+            next=$(( (now / 1800 + 1) * 1800 ))
+            if [ "$next" -ge "$end" ]; then break; fi
+            sleep $(( next - now ))
+          done
+
+      - name: Hand over to the next heartbeat
+        if: always()
+        run: gh api -X POST "repos/$REPO/actions/workflows/heartbeat.yml/dispatches" -f ref=main
