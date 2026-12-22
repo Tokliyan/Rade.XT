@@ -291,6 +291,16 @@ To roll an agent back to its `config.py` settings: delete its row in `agent_over
 
 One-time setup: run the `agent_overrides` block at the end of `supabase_schema.sql`, and add a `NIGHT_RUN_TOKEN` repository secret (same value as in JARVIS's Render environment).
 
+## AI contest strategies (paper only)
+
+`research/ai_contest/` paper-tests the four strategies that ChatGPT, Claude, Gemini and Grok built in Revelio
+Trading's video, copied from the video's public repo (MIT) and run by the video's own judge on free Yahoo data.
+The **AI Contest Strategies** workflow runs every weekday and commits `research/ai_contest/results/scoreboard.md`:
+ranked by Calmar like the video, with double-fee results, an S&P 500 buy-and-hold line, a paper test since
+22 Dec 2026 shown as a $100 account, and a pause flag when a strategy's last two years add up to a loss.
+It never touches Supabase, the five agents, the dashboard, API keys or the paper/live switch. Details and limits
+are in `research/ai_contest/README.md`.
+
 ## The built-in safety rails
 
 - **Three separate switches gate real money** — `PAPER_TRADING`,
