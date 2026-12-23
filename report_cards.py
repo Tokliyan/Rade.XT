@@ -59,13 +59,14 @@ def _ts(value):
 def rebuild_daily_book(trades, starting_balance):
     """
     trades: this agent's rows from the trades table (any order).
-    Returns (start_day, {day: (cash, {symbol: qty})}) — the end-of-day book
-    for every day that had a trade, from the last balance reset onward.
-    start_day is the day the current run began (None if no trades).
+    Returns (start_day, start_cash, {day: (cash, {symbol: qty})}) — the
+    end-of-day book for every day that had a trade, from the last balance
+    reset onward. start_day is the day the current run began and start_cash
+    the cash it began with (both None if no trades).
     """
     rows = sorted(trades, key=lambda t: _ts(t["timestamp"]))
     cash, holdings = None, {}
-    start_day, book = None, {}
+    start_day, start_cash, book = None, None, {}
     for t in rows:
         qty, price = float(t["qty"]), float(t["price"])
         fee, after = float(t.get("fee") or 0), float(t["cash_after"])
@@ -75,6 +76,7 @@ def rebuild_daily_book(trades, starting_balance):
             # first trade, or the cash doesn't follow on: a balance reset
             holdings = {}
             start_day = _ts(t["timestamp"]).date()
+            start_cash = round(before, 2)
             book = {}
         sym = t["symbol"]
         if side == "buy":
@@ -85,10 +87,10 @@ def rebuild_daily_book(trades, starting_balance):
                 holdings.pop(sym)
         cash = after
         book[_ts(t["timestamp"]).date()] = (cash, dict(holdings))
-    return start_day, book
+    return start_day, start_cash, book
 
 
-def equity_series(book, start_day, closes, end_day, starting_balance, crypto):
+def equity_series(book, start_day, closes, end_day, starting_balance, crypto, start_cash=None):
     """
     Daily equity from start_day to end_day. closes: DataFrame of daily closes,
     one column per Yahoo symbol. Days with no trade carry the last book
@@ -121,6 +123,11 @@ def equity_series(book, start_day, closes, end_day, starting_balance, crypto):
                 missing.add(col)  # never value a holding at 0: the caller skips this card
         values.append(cash + held)
     out = pd.Series(values, index=days, name="equity")
+    if start_cash is not None and len(out):
+        # anchor on the cash the run started with, so day one's fill counts and the
+        # total return matches the live balance against the starting balance
+        prev = days[0] - (pd.Timedelta(days=1) if crypto else pd.offsets.BDay(1))
+        out = pd.concat([pd.Series([float(start_cash)], index=[prev]), out]).rename("equity")
     out.attrs["missing_prices"] = sorted(missing)
     return out
 
@@ -146,7 +153,7 @@ def headline(returns, equity):
     return {
         "days": int(len(returns)),
         "total_return_pct": round((equity.iloc[-1] / equity.iloc[0] - 1) * 100, 2),
-        "max_drawdown_pct": round(float(qs.stats.max_drawdown(returns)) * 100, 2),
+        "max_drawdown_pct": round(abs(float(qs.stats.max_drawdown(returns))) * 100, 2),
         "sharpe": round(float(qs.stats.sharpe(returns)), 2),
         "sortino": round(float(qs.stats.sortino(returns)), 2),
         "best_day_pct": round(float(returns.max()) * 100, 2),
@@ -173,23 +180,25 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
     for name, cfg in sorted(agents_by_name.items()):
         try:
             trades = store.trades_for_agent(name)
-            start_day, book = rebuild_daily_book(trades, cfg.starting_balance)
+            start_day, start_cash, book = rebuild_daily_book(trades, cfg.starting_balance)
             if start_day is None:
                 cards.append({"agent": name, "note": "no trades yet"})
                 continue
-            start_day = max(start_day, (pd.Timestamp(end_day) - pd.Timedelta(days=LOOKBACK_DAYS)).date())
+            window_start = (pd.Timestamp(end_day) - pd.Timedelta(days=LOOKBACK_DAYS)).date()
+            if start_day < window_start:
+                start_day, start_cash = window_start, None   # clipped: start from that day's value
             syms = {yahoo_symbol(s) for _, (_, h) in book.items() for s in h} | {yahoo_symbol(s) for s in cfg.symbols}
             bench_sym = BENCHMARKS.get(name)
             closes = _download_closes(syms | ({bench_sym} if bench_sym else set()),
                                       pd.Timestamp(start_day) - pd.Timedelta(days=10),
                                       pd.Timestamp(end_day) + pd.Timedelta(days=1))
-            equity = equity_series(book, start_day, closes, end_day, cfg.starting_balance, is_crypto(cfg))
+            equity = equity_series(book, start_day, closes, end_day, cfg.starting_balance, is_crypto(cfg), start_cash)
             if equity.attrs.get("missing_prices"):
                 cards.append({"agent": name, "note": "no prices for " + ", ".join(equity.attrs["missing_prices"])})
                 continue
             returns = equity.pct_change().dropna()
             if len(returns) < MIN_DAYS:
-                cards.append({"agent": name, "note": f"only {len(returns)} days since its balance reset"})
+                cards.append({"agent": name, "note": f"only {len(returns)} day(s) of trading so far, needs {MIN_DAYS}"})
                 continue
 
             card = {"agent": name, **headline(returns, equity),

@@ -20,8 +20,8 @@ def test_yahoo_symbol():
 
 def test_rebuild_follows_cash_and_holdings():
     trades = [t(3, "buy", 0.5, 100.0, 50.0), t(5, "sell", 0.5, 110.0, 105.0)]
-    start, book = rc.rebuild_daily_book(trades, 100.0)
-    assert start == date(2026, 11, 3)
+    start, cash0, book = rc.rebuild_daily_book(trades, 100.0)
+    assert start == date(2026, 11, 3) and cash0 == 100.0
     assert book[date(2026, 11, 3)] == (50.0, {"CBA.AX": 0.5})
     assert book[date(2026, 11, 5)] == (105.0, {})
 
@@ -29,18 +29,19 @@ def test_rebuild_follows_cash_and_holdings():
 def test_balance_reset_restarts_the_curve():
     old = [t(1, "buy", 10, 100.0, 9000.0), t(2, "sell", 10, 101.0, 10010.0)]   # $10,000 era
     new = [t(6, "buy", 0.4, 100.0, 60.0)]                                     # reset to $100
-    start, book = rc.rebuild_daily_book(old + new, 100.0)
-    assert start == date(2026, 11, 6)
+    start, cash0, book = rc.rebuild_daily_book(old + new, 100.0)
+    assert start == date(2026, 11, 6) and cash0 == 100.0
     assert list(book) == [date(2026, 11, 6)]
     assert book[date(2026, 11, 6)] == (60.0, {"CBA.AX": 0.4})
 
 
 def test_equity_series_marks_to_market_and_carries_forward():
-    start, book = rc.rebuild_daily_book([t(3, "buy", 0.5, 100.0, 50.0)], 100.0)
+    start, cash0, book = rc.rebuild_daily_book([t(3, "buy", 0.5, 100.0, 50.0)], 100.0)
     days = pd.date_range("2026-10-30", "2026-11-10", freq="D")
     closes = pd.DataFrame({"CBA.AX": [100.0 + i for i in range(len(days))]}, index=days)
-    eq = rc.equity_series(book, start, closes, date(2026, 11, 10), 100.0, crypto=False)
-    assert eq.index[0] == pd.Timestamp("2026-11-03")
+    eq = rc.equity_series(book, start, closes, date(2026, 11, 10), 100.0, crypto=False, start_cash=cash0)
+    assert eq.index[0] == pd.Timestamp("2026-11-02") and eq.iloc[0] == 100.0   # anchored the business day before
+    assert eq.index[1] == pd.Timestamp("2026-11-03")
     assert eq.loc["2026-11-03"] == pytest.approx(50.0 + 0.5 * closes.loc["2026-11-03", "CBA.AX"])
     assert eq.loc["2026-11-10"] == pytest.approx(50.0 + 0.5 * closes.loc["2026-11-10", "CBA.AX"])
     assert all(d.weekday() < 5 for d in eq.index)   # ASX agents: business days
@@ -82,7 +83,7 @@ def test_build_cards_end_to_end(tmp_path, monkeypatch):
 
 
 def test_missing_prices_are_flagged_not_valued_at_zero():
-    start, book = rc.rebuild_daily_book([t(3, "buy", 0.5, 100.0, 50.0)], 100.0)
+    start, _, book = rc.rebuild_daily_book([t(3, "buy", 0.5, 100.0, 50.0)], 100.0)
     eq = rc.equity_series(book, start, pd.DataFrame(), date(2026, 11, 10), 100.0, crypto=False)
     assert eq.attrs["missing_prices"] == ["CBA.AX"]
 
