@@ -230,3 +230,18 @@ def get_live_quote_stock(ticker: str, now=None) -> dict:
     if age_min > ASX_MAX_QUOTE_AGE_MIN:
         raise ValueError(f"{ticker}: last trade {age_min:.0f} min ago (holiday or halt?)")
     return {"last": float(bars["Close"].iloc[-1]), "age_min": round(age_min, 1), "source": "yahoo"}
+
+
+def crypto_regime(exchange_id: str = "binance", now=None) -> dict:
+    """
+    The crypto market check: risk-on when BTC's last COMPLETED daily close is
+    above its 200-day average AND higher than 30 days before. Same rule as
+    research/agent_variants (regime_gate). Free public candles, no API key.
+    """
+    df = get_live_ohlcv(exchange_id, "BTC/USDT", "1d", limit=260)
+    closes = df["close"].iloc[:-1]           # drop today's unfinished candle
+    if len(closes) < 201:
+        raise ValueError(f"only {len(closes)} daily candles")
+    last, sma200, ago30 = float(closes.iloc[-1]), float(closes.tail(200).mean()), float(closes.iloc[-31])
+    on = last > sma200 and last > ago30
+    return {"risk_on": on, "btc": last, "sma200": round(sma200, 2), "change_30d_pct": round((last / ago30 - 1) * 100, 2)}

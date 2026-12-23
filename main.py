@@ -23,7 +23,7 @@ import sys
 from datetime import datetime, timezone
 
 from config import AGENTS_BY_NAME, PAPER_TRADING, LIVE_SANDBOX, MAX_LIVE_ORDER_USD, API_KEY, API_SECRET, RISK_PROFILES
-from data_feed import get_live_ohlcv, get_live_ohlcv_stock, candles_for_chart, get_live_quote_crypto, get_live_quote_stock
+from data_feed import get_live_ohlcv, get_live_ohlcv_stock, candles_for_chart, get_live_quote_crypto, get_live_quote_stock, crypto_regime
 from risk_manager import RiskManager
 from broker import PaperBroker, build_live_broker
 from state_store import SupabaseStateStore
@@ -104,6 +104,21 @@ def run_agent(agent_name: str) -> int:
     market_snapshot = {}
     market_note = None
 
+    # Market check (crypto agent): no NEW buys while the whole crypto market looks bad.
+    # Sells and stop-losses still run. If the check can't be read, it blocks buys (fails safe).
+    buys_allowed, market_check_note = True, None
+    if agent.market_check == "crypto_regime":
+        try:
+            r = crypto_regime(agent.exchange_id)
+            buys_allowed = r["risk_on"]
+            market_check_note = (f"Market check on: BTC ${r['btc']:,.0f} vs 200-day average ${r['sma200']:,.0f}, "
+                                 f"{r['change_30d_pct']:+.1f}% over 30 days. "
+                                 + ("Buys allowed." if buys_allowed else "New buys paused until BTC is above its 200-day average and up over 30 days."))
+        except Exception as e:
+            buys_allowed = False
+            market_check_note = f"Market check couldn't read BTC's daily prices ({e}), so new buys are paused this tick."
+        print(f"[{agent.name}] {market_check_note}")
+
     for symbol in symbols_to_trade:
         try:
             if agent.data_source == "stock":
@@ -183,7 +198,9 @@ def run_agent(agent_name: str) -> int:
 
         signal = strategy.generate_signal(df)
 
-        if signal == "BUY" and held == 0:
+        if signal == "BUY" and held == 0 and not buys_allowed:
+            print(f"[{agent.name}/{symbol}] BUY signal skipped: market check says no new buys")
+        elif signal == "BUY" and held == 0:
             equity = live_broker.equity(symbols_to_trade) if live else paper_broker.equity(last_prices)
             qty = risk.position_size(equity, price)
             if live and qty * price > MAX_LIVE_ORDER_USD:
@@ -243,7 +260,7 @@ def run_agent(agent_name: str) -> int:
         day=today,
         day_start_equity=day_start_equity,
         market_snapshot=market_snapshot,
-        market_note=market_note,
+        market_note=market_check_note or market_note,
     )
 
     print(f"[{agent.name}] equity=${equity:,.2f} cash=${cash:,.2f} positions={positions} paused={paused}")

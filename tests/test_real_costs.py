@@ -84,3 +84,19 @@ def test_scorecard_behind_market_never_ready():
     bench = pd.Series([100 + i for i in range(len(idx))], index=idx, dtype=float)
     row = rc.golive_row("a", eq, bench, date(2027, 4, 1), "2026-12-23", 90)
     assert not row["ready"] and row["status"] == "behind the market after costs"
+
+
+def test_market_check_only_on_crypto_agent():
+    on = [n for n, a in AGENTS_BY_NAME.items() if a.market_check]
+    assert on == ["crypto_store_of_value"] and AGENTS_BY_NAME["crypto_store_of_value"].market_check == "crypto_regime"
+
+
+def test_crypto_regime_rule(monkeypatch):
+    def candles(up):
+        n = 260
+        c = [100 + i for i in range(n)] if up else [400 - i for i in range(n)]
+        return pd.DataFrame({"open": c, "high": c, "low": c, "close": c, "volume": 1.0})
+    monkeypatch.setattr(data_feed, "get_live_ohlcv", lambda ex, s, tf, limit=500: candles(True))
+    assert data_feed.crypto_regime()["risk_on"] is True
+    monkeypatch.setattr(data_feed, "get_live_ohlcv", lambda ex, s, tf, limit=500: candles(False))
+    assert data_feed.crypto_regime()["risk_on"] is False

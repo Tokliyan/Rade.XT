@@ -31,6 +31,7 @@ class AgentConfig:
     fee_pct: float = 0.001          # % fee per trade (crypto exchanges charge this way)
     fee_flat: float = 0.0           # flat brokerage per trade (ASX brokers charge this way)
     slippage_pct: float = 0.0005    # price moving against each fill when there's no live bid/ask
+    market_check: str = ""          # "crypto_regime": no new buys unless BTC is above its 200-day average and up over 30 days
     max_daily_loss_pct: float = 0.08  # circuit breaker: auto-pause for the day past this
     backtestable: bool = True  # False for strategies that can't meaningfully replay
                                  # historical data (e.g. anything reading LIVE news —
@@ -141,6 +142,7 @@ def _build_agents() -> List[AgentConfig]:
             exchange_id="binance",
             timeframe="1h",
             fee_pct=CRYPTO_FEE_PCT, slippage_pct=0.001,
+            market_check="crypto_regime",   # switched on 23 Dec 2026 (his yes); halved the 2-year replay loss
         ),
         # News-sentiment experiment (COSTS MONEY — see README). Price and
         # execution stay on the normal free rails; only the buy/sell
