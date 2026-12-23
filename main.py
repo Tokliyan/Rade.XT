@@ -23,7 +23,7 @@ import sys
 from datetime import datetime, timezone
 
 from config import AGENTS_BY_NAME, PAPER_TRADING, LIVE_SANDBOX, MAX_LIVE_ORDER_USD, API_KEY, API_SECRET, RISK_PROFILES
-from data_feed import get_live_ohlcv, get_live_ohlcv_stock, candles_for_chart
+from data_feed import get_live_ohlcv, get_live_ohlcv_stock, candles_for_chart, get_live_quote_crypto, get_live_quote_stock
 from risk_manager import RiskManager
 from broker import PaperBroker, build_live_broker
 from state_store import SupabaseStateStore
@@ -79,6 +79,8 @@ def run_agent(agent_name: str) -> int:
         paper_broker = PaperBroker(
             starting_balance=agent.starting_balance,
             fee_pct=agent.fee_pct,
+            fee_flat=agent.fee_flat,          # real brokerage (config.py, from 23 Dec 2026)
+            slippage_pct=agent.slippage_pct,
             state_store=store,
             agent_name=agent.name,
         )
@@ -113,6 +115,28 @@ def run_agent(agent_name: str) -> int:
             continue
 
         price = df["close"].iloc[-1]
+
+        # Paper fills use live market prices where free data allows:
+        #   crypto -> the exchange's live ticker; buys pay the ask, sells get the bid
+        #   ASX    -> Yahoo's latest 1-minute price (~20 min delayed), and no fills
+        #             at all while the ASX is closed or the price is stale
+        quote, tradable = None, True
+        if not live:
+            try:
+                if agent.data_source == "stock":
+                    q = get_live_quote_stock(symbol)
+                    price = q["last"]
+                    print(f"[{agent.name}/{symbol}] live price {price:.4f} ({q['age_min']} min old)")
+                else:
+                    quote = get_live_quote_crypto(agent.exchange_id, symbol)
+                    price = quote["last"]
+                    print(f"[{agent.name}/{symbol}] live bid/ask {quote['bid']:.4f}/{quote['ask']:.4f}")
+            except Exception as e:
+                if agent.data_source == "stock":
+                    tradable = False
+                    print(f"[{agent.name}/{symbol}] no paper fills this tick: {e}")
+                else:
+                    print(f"[{agent.name}/{symbol}] live ticker unavailable ({e}); using last candle + slippage")
         last_prices[symbol] = price
 
         # Market snapshot: current price + % change over the visible window,
@@ -129,6 +153,9 @@ def run_agent(agent_name: str) -> int:
 
         if agent.data_source == "stock":
             market_note = "ASX trades ~10am-4pm AEST weekdays — outside those hours this is just the last traded price."
+
+        if not tradable:
+            continue
 
         if paused:
             print(f"[{agent.name}/{symbol}] paused (circuit breaker tripped today) — skipping")
@@ -147,7 +174,7 @@ def run_agent(agent_name: str) -> int:
                         filled = order.get("filled") or held
                         store.log_trade(agent.name, symbol, "SELL", filled, price, 0.0, 0.0)
                     else:
-                        paper_broker.execute(df.index[-1], symbol, "SELL", held, price)
+                        paper_broker.execute(df.index[-1], symbol, "SELL", held, price, quote)
                     entry_prices.pop(symbol, None)
                     print(f"[{agent.name}/{symbol}] stop/target hit -> SELL {held:.6f} @ {price:.2f}")
                     held = 0.0
@@ -166,9 +193,11 @@ def run_agent(agent_name: str) -> int:
                     order = live_broker.execute(symbol, "BUY", qty)
                     filled = order.get("filled") or qty
                     store.log_trade(agent.name, symbol, "BUY", filled, price, 0.0, 0.0)
+                    entry_prices[symbol] = price
                 else:
-                    paper_broker.execute(df.index[-1], symbol, "BUY", qty, price)
-                entry_prices[symbol] = price
+                    fill = paper_broker.execute(df.index[-1], symbol, "BUY", qty, price, quote)
+                    if fill:
+                        entry_prices[symbol] = fill["price"]
                 print(f"[{agent.name}/{symbol}] BUY {qty:.6f} @ {price:.2f}")
             except Exception as e:
                 print(f"[{agent.name}/{symbol}] BUY failed: {e}", file=sys.stderr)
@@ -180,7 +209,7 @@ def run_agent(agent_name: str) -> int:
                     filled = order.get("filled") or held
                     store.log_trade(agent.name, symbol, "SELL", filled, price, 0.0, 0.0)
                 else:
-                    paper_broker.execute(df.index[-1], symbol, "SELL", held, price)
+                    paper_broker.execute(df.index[-1], symbol, "SELL", held, price, quote)
                 entry_prices.pop(symbol, None)
                 print(f"[{agent.name}/{symbol}] SELL {held:.6f} @ {price:.2f}")
             except Exception as e:

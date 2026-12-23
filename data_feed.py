@@ -178,3 +178,55 @@ def candles_for_chart(df: pd.DataFrame, n: int = 48) -> list:
     except Exception:
         return []
     return rows
+
+
+# ------------------------------------------------------------ live quotes
+# Used by main.py to price PAPER fills on live market prices (free sources only).
+
+ASX_OPEN_MINUTES = (10 * 60, 16 * 60)   # 10:00-16:00 Sydney time, Mon-Fri
+ASX_MAX_QUOTE_AGE_MIN = 40              # Yahoo's free ASX prices run ~20 min behind
+
+
+def get_live_quote_crypto(exchange_id: str, symbol: str) -> dict:
+    """Live bid/ask/last from the exchange's public ticker (no API key)."""
+    def fetch(ex, sym):
+        import ccxt
+        t = getattr(ccxt, ex)({"enableRateLimit": True}).fetch_ticker(sym)
+        bid, ask, last = t.get("bid"), t.get("ask"), t.get("last")
+        if not (bid and ask and last):
+            raise ValueError(f"{ex} {sym}: incomplete ticker")
+        return {"bid": float(bid), "ask": float(ask), "last": float(last), "source": ex}
+    return _with_fallback(exchange_id, symbol, fetch)
+
+
+def asx_session_open(now=None) -> bool:
+    """True during normal ASX trading hours (Sydney time, weekdays). Holidays are
+    caught by quote freshness in get_live_quote_stock, not by a calendar."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    now = (now or datetime.now(ZoneInfo("UTC"))).astimezone(ZoneInfo("Australia/Sydney"))
+    minutes = now.hour * 60 + now.minute
+    return now.weekday() < 5 and ASX_OPEN_MINUTES[0] <= minutes < ASX_OPEN_MINUTES[1]
+
+
+def get_live_quote_stock(ticker: str, now=None) -> dict:
+    """
+    Latest traded price from Yahoo's 1-minute bars (free; ~20 min delayed on
+    the ASX). Raises if the market isn't open or the last bar is stale, so the
+    caller makes no paper fill on an old price (nights, weekends, holidays).
+    """
+    import yfinance as yf
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc)
+    if not asx_session_open(now):
+        raise ValueError("ASX is closed")
+    bars = yf.Ticker(ticker).history(period="1d", interval="1m")
+    if bars.empty:
+        raise ValueError(f"no 1-minute bars for {ticker} today")
+    last_ts = pd.Timestamp(bars.index[-1])
+    if last_ts.tzinfo is None:
+        last_ts = last_ts.tz_localize("UTC")
+    age_min = (pd.Timestamp(now) - last_ts).total_seconds() / 60
+    if age_min > ASX_MAX_QUOTE_AGE_MIN:
+        raise ValueError(f"{ticker}: last trade {age_min:.0f} min ago (holiday or halt?)")
+    return {"last": float(bars["Close"].iloc[-1]), "age_min": round(age_min, 1), "source": "yahoo"}

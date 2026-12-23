@@ -77,6 +77,7 @@ def test_build_cards_end_to_end(tmp_path, monkeypatch):
     out = rc.build_cards(Store(), {"a": Cfg(), "b": Cfg()}, now=datetime(2026, 11, 30, tzinfo=timezone.utc),
                          out_dir=str(tmp_path))
     assert out["errors"] == []
+    assert {g["agent"] for g in out["golive"]} == {"a", "b"}
     a = next(c for c in out["cards"] if c["agent"] == "a")
     assert a["benchmark"] == "^AXJO" and (tmp_path / "a.html").exists()
     assert next(c for c in out["cards"] if c["agent"] == "b")["note"] == "no trades yet"

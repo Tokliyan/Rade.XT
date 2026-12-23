@@ -28,7 +28,9 @@ class AgentConfig:
     risk_per_trade: float = 0.02    # fraction of equity risked per trade
     stop_loss_pct: float = 0.03
     take_profit_pct: float = 0.06
-    fee_pct: float = 0.001
+    fee_pct: float = 0.001          # % fee per trade (crypto exchanges charge this way)
+    fee_flat: float = 0.0           # flat brokerage per trade (ASX brokers charge this way)
+    slippage_pct: float = 0.0005    # price moving against each fill when there's no live bid/ask
     max_daily_loss_pct: float = 0.08  # circuit breaker: auto-pause for the day past this
     backtestable: bool = True  # False for strategies that can't meaningfully replay
                                  # historical data (e.g. anything reading LIVE news —
@@ -36,6 +38,19 @@ class AgentConfig:
                                  # ago, so a rolling-window backtest of it is meaningless,
                                  # not just unavailable yet)
 
+
+# --- Real trading costs on PAPER trades (from 23 Dec 2026) ---
+# ASX: $3 flat brokerage per trade, what Stake and Moomoo charge for ASX
+# trades (finder.com.au "Cheapest Stock Brokers Australia 2026", read 23 Dec
+# 2026; Superhero is $2, CMC Invest is $0 only on a first buy under $1,000
+# and $11 on sells). On a $100 account that's ~3% a side, on purpose.
+# Crypto: 0.1% a side, Binance's regular-user spot fee (Binance FAQ, read
+# 23 Dec 2026), and buys pay the live ask / sells get the live bid.
+# Slippage below is an estimate used only when no live quote is available.
+ASX_BROKERAGE_FLAT = 3.0
+CRYPTO_FEE_PCT = 0.001
+REAL_COSTS_SINCE = "2026-12-23"   # the go-live scorecard only counts days from here
+GO_LIVE_MIN_DAYS = 90             # 3 months beating "just hold the market" after costs
 
 # Safety switch: while True, no real orders are ever sent, no matter what
 # broker credentials exist. Applies to every agent.
@@ -101,6 +116,7 @@ def _build_agents() -> List[AgentConfig]:
             strategy=SmaCrossStrategy(fast_period=10, slow_period=30),
             data_source="stock",
             timeframe="1h",
+            fee_pct=0.0, fee_flat=ASX_BROKERAGE_FLAT, slippage_pct=0.0005,  # big caps: tight spread
         ),
         # High-growth bucket: small, volatile ASX lithium miners — the
         # closest honest stand-in for "IPO-style" risk, since literal
@@ -112,6 +128,7 @@ def _build_agents() -> List[AgentConfig]:
             data_source="stock",
             timeframe="1h",
             risk_per_trade=0.015,
+            fee_pct=0.0, fee_flat=ASX_BROKERAGE_FLAT, slippage_pct=0.003,   # small miners: wide spread
         ),
         # Reliability / store-of-value bucket: Bitcoin plus PAXG, a token
         # backed 1:1 by physical gold — real digital "value" assets, both
@@ -123,6 +140,7 @@ def _build_agents() -> List[AgentConfig]:
             data_source="crypto",
             exchange_id="binance",
             timeframe="1h",
+            fee_pct=CRYPTO_FEE_PCT, slippage_pct=0.001,
         ),
         # News-sentiment experiment (COSTS MONEY — see README). Price and
         # execution stay on the normal free rails; only the buy/sell
@@ -134,6 +152,7 @@ def _build_agents() -> List[AgentConfig]:
             strategy=NewsSentimentStrategy(news_symbol="WES.AX"),
             data_source="stock",
             timeframe="1h",
+            fee_pct=0.0, fee_flat=ASX_BROKERAGE_FLAT, slippage_pct=0.0005,
             backtestable=False,  # always reads TODAY's news — a rolling-window
                                   # backtest of it would just be asking "what
                                   # does Claude think of today" repeatedly
@@ -145,6 +164,7 @@ def _build_agents() -> List[AgentConfig]:
             data_source="crypto",
             exchange_id="binance",
             timeframe="1h",
+            fee_pct=CRYPTO_FEE_PCT, slippage_pct=0.0005,
             backtestable=False,
         ),
     ]

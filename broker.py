@@ -25,6 +25,8 @@ from typing import Dict, Optional
 class PaperBroker:
     starting_balance: float
     fee_pct: float
+    fee_flat: float = 0.0       # brokerage per trade in account currency (e.g. $3 on the ASX)
+    slippage_pct: float = 0.0   # used only when no live bid/ask quote is passed in
     cash: float = field(init=False)
     positions: Dict[str, float] = field(default_factory=dict)  # symbol -> qty
     log_path: Optional[str] = "trade_log.csv"   # used only in CSV mode
@@ -53,27 +55,43 @@ class PaperBroker:
             value += qty * last_prices.get(symbol, 0.0)
         return value
 
-    def execute(self, timestamp, symbol: str, side: str, qty: float, price: float):
-        if qty <= 0:
-            return
-        cost = qty * price
-        fee = cost * self.fee_pct
+    def fill_price(self, side: str, price: float, quote: Optional[Dict[str, float]] = None) -> float:
+        """Realistic fill: buys pay the ask and sells get the bid when a live quote
+        is given; otherwise the reference price moved against us by slippage_pct."""
+        if quote:
+            if side == "BUY" and quote.get("ask"):
+                return float(quote["ask"])
+            if side == "SELL" and quote.get("bid"):
+                return float(quote["bid"])
+        return price * (1 + self.slippage_pct) if side == "BUY" else price * (1 - self.slippage_pct)
+
+    def execute(self, timestamp, symbol: str, side: str, qty: float, price: float,
+                quote: Optional[Dict[str, float]] = None):
+        """Fills a paper order. Returns {"qty", "price", "fee"} or None if nothing filled."""
+        if qty <= 0 or side not in ("BUY", "SELL"):
+            return None
+        fill = self.fill_price(side, price, quote)
 
         if side == "BUY":
-            total_cost = cost + fee
+            fee = qty * fill * self.fee_pct + self.fee_flat
+            total_cost = qty * fill + fee
             if total_cost > self.cash:
-                qty = self.cash / (price * (1 + self.fee_pct))
-                total_cost = qty * price * (1 + self.fee_pct)
+                qty = (self.cash - self.fee_flat) / (fill * (1 + self.fee_pct))
+                if qty <= 0:
+                    return None  # can't even cover the brokerage
+                fee = qty * fill * self.fee_pct + self.fee_flat
+                total_cost = qty * fill + fee
             self.cash -= total_cost
             self.positions[symbol] = self.positions.get(symbol, 0.0) + qty
-        elif side == "SELL":
+        else:
             held = self.positions.get(symbol, 0.0)
             qty = min(qty, held)
-            proceeds = qty * price - fee
-            self.cash += proceeds
+            if qty <= 0:
+                return None
+            fee = qty * fill * self.fee_pct + self.fee_flat
+            self.cash += qty * fill - fee
             self.positions[symbol] = held - qty
-        else:
-            return
+        price = fill
 
         if self.state_store and self.agent_name:
             self.state_store.log_trade(self.agent_name, symbol, side, round(qty, 8), price, round(fee, 4), round(self.cash, 2))
@@ -82,6 +100,7 @@ class PaperBroker:
         elif self.log_path:
             with open(self.log_path, "a", newline="") as f:
                 csv.writer(f).writerow([timestamp, symbol, side, round(qty, 8), price, round(fee, 4), round(self.cash, 2)])
+        return {"qty": qty, "price": price, "fee": fee}
 
 
 class LiveBroker:

@@ -162,20 +162,64 @@ def headline(returns, equity):
     }
 
 
-def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
-    """Returns {"cards": [...], "errors": [...]}. Never raises."""
+def golive_row(name, equity, bench_close, end_day, costs_since, min_days, note=None):
+    """
+    Go-live scorecard for one agent: has it beaten just holding its market,
+    after real costs, for at least min_days? The clock only counts days on
+    real costs (from costs_since, or the agent's later balance reset).
+    """
     import pandas as pd
+
+    since = pd.Timestamp(costs_since)
+    row = {"agent": name, "need_days": min_days}
+    if equity is None or not len(equity):
+        days = max(0, (pd.Timestamp(end_day) - since).days)
+        row.update(days=days, status=note or "no data yet", ready=False)
+        return row
+    start = max(since, equity.index[0])
+    days = max(0, (pd.Timestamp(end_day) - start).days)
+    base = equity[equity.index <= start]
+    base_v = float(base.iloc[-1]) if len(base) else float(equity.iloc[0])
+    ret = float(equity.iloc[-1]) / base_v - 1 if base_v else 0.0
+    row.update(days=days, since=str(start.date()), return_pct=round(ret * 100, 2))
+    if bench_close is not None and bench_close.notna().any():
+        b = bench_close.copy()
+        b.index = pd.to_datetime(b.index).tz_localize(None).normalize()
+        b = b.reindex(b.index.union(equity.index)).ffill()
+        b_base = b[b.index <= start].dropna()
+        b_end = b.dropna()
+        if len(b_base) and len(b_end):
+            row["benchmark_return_pct"] = round((float(b_end.iloc[-1]) / float(b_base.iloc[-1]) - 1) * 100, 2)
+    beats = "benchmark_return_pct" in row and row["return_pct"] > row["benchmark_return_pct"]
+    row["beats_market"] = bool(beats)
+    row["ready"] = bool(beats and days >= min_days)
+    if row["ready"]:
+        row["status"] = "passed: beat the market after costs for 3 months"
+    elif days < min_days:
+        row["status"] = f"not yet: {days} of {min_days} days" + ("" if beats else ", behind the market so far")
+    else:
+        row["status"] = "behind the market after costs"
+    return row
+
+
+def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
+    """Returns {"cards": [...], "golive": [...], "errors": [...]}. Never raises."""
+    import pandas as pd
+    try:
+        from config import REAL_COSTS_SINCE, GO_LIVE_MIN_DAYS
+    except Exception:
+        REAL_COSTS_SINCE, GO_LIVE_MIN_DAYS = "2026-12-23", 90
 
     now = now or datetime.now(timezone.utc)
     end_day = now.date()
-    cards, errors = [], []
+    cards, golive, errors = [], [], []
     os.makedirs(out_dir, exist_ok=True)
 
     try:
         import quantstats as qs
         qs.extend_pandas()
     except Exception as e:
-        return {"cards": [], "errors": [f"QuantStats not available: {e}"]}
+        return {"cards": [], "golive": [], "errors": [f"QuantStats not available: {e}"]}
 
     for name, cfg in sorted(agents_by_name.items()):
         try:
@@ -183,6 +227,7 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
             start_day, start_cash, book = rebuild_daily_book(trades, cfg.starting_balance)
             if start_day is None:
                 cards.append({"agent": name, "note": "no trades yet"})
+                golive.append(golive_row(name, None, None, end_day, REAL_COSTS_SINCE, GO_LIVE_MIN_DAYS, "no trades yet"))
                 continue
             window_start = (pd.Timestamp(end_day) - pd.Timedelta(days=LOOKBACK_DAYS)).date()
             if start_day < window_start:
@@ -194,8 +239,12 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
                                       pd.Timestamp(end_day) + pd.Timedelta(days=1))
             equity = equity_series(book, start_day, closes, end_day, cfg.starting_balance, is_crypto(cfg), start_cash)
             if equity.attrs.get("missing_prices"):
-                cards.append({"agent": name, "note": "no prices for " + ", ".join(equity.attrs["missing_prices"])})
+                note = "no prices for " + ", ".join(equity.attrs["missing_prices"])
+                cards.append({"agent": name, "note": note})
+                golive.append(golive_row(name, None, None, end_day, REAL_COSTS_SINCE, GO_LIVE_MIN_DAYS, note))
                 continue
+            bench_close = closes[bench_sym] if bench_sym and bench_sym in closes else None
+            golive.append(golive_row(name, equity, bench_close, end_day, REAL_COSTS_SINCE, GO_LIVE_MIN_DAYS))
             returns = equity.pct_change().dropna()
             if len(returns) < MIN_DAYS:
                 cards.append({"agent": name, "note": f"only {len(returns)} day(s) of trading so far, needs {MIN_DAYS}"})
@@ -221,7 +270,7 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
             cards.append(card)
         except Exception as e:
             errors.append(f"{name}: {e}")
-    return {"cards": cards, "errors": errors}
+    return {"cards": cards, "golive": golive, "errors": errors}
 
 
 def _points(series):
@@ -244,6 +293,7 @@ def write_dashboard_json(cards, night_report=None, path=DASHBOARD_JSON, now=None
         "paper_only": True,
         "full_cards_url": run_url,
         "cards": [{k: v for k, v in c.items() if k != "file"} for c in (cards.get("cards") or [])],
+        "golive": cards.get("golive") or [],
         "errors": cards.get("errors") or [],
     }
     if night_report:

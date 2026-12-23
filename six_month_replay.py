@@ -58,6 +58,8 @@ class _EffectiveConfig:
     risk_per_trade: float
     stop_loss_pct: float
     take_profit_pct: float
+    fee_flat: float = 0.0
+    slippage_pct: float = 0.0
 
 
 def fetch_six_months(agent) -> dict:
@@ -88,6 +90,8 @@ def run_one_scenario(agent, symbol_data: dict, profile_name: str) -> dict:
             strategy=agent.strategy,
             starting_balance=per_symbol_balance,
             fee_pct=agent.fee_pct,
+            fee_flat=agent.fee_flat,
+            slippage_pct=agent.slippage_pct,
             risk_per_trade=agent.risk_per_trade * profile["risk_multiplier"],
             stop_loss_pct=agent.stop_loss_pct * profile["stop_loss_multiplier"],
             take_profit_pct=agent.take_profit_pct * profile["take_profit_multiplier"],

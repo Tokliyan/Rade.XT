@@ -206,6 +206,15 @@
   <div id="night-line"></div>
   <div class="agents" id="report-cards"><div class="empty-state">Loading report cards…</div></div>
 
+  <h2>Go-live scorecard</h2>
+  <div class="section-meta" id="golive-meta">Paper only · has each agent beaten just holding its market, after real costs, for 3 months?</div>
+  <table>
+    <thead><tr><th>Agent</th><th>Days on real costs</th><th>Agent after costs</th><th>Just holding</th><th>Verdict</th></tr></thead>
+    <tbody id="golive-body"><tr><td colspan="5" class="empty-state">Loading scorecard…</td></tr></tbody>
+  </table>
+  <div class="section-meta" style="margin-top:8px">Costs on every paper trade since 23 Dec 2026: ASX $3 brokerage a trade (Stake / Moomoo rate) plus spread; crypto 0.1% a side (Binance) at the live bid/ask.</div>
+  <div style="height:28px"></div>
+
   <h2>AI contest strategies</h2>
   <div class="section-meta" id="contest-meta">Paper test · loading…</div>
   <table>
@@ -634,6 +643,15 @@
       const nr = d.night_run;
       night.innerHTML = nr ? `<div class="night-line"><b>Last Night Run (${esc(nr.status || '')}):</b> ${esc(nr.summary || '')}` +
         (nr.needs_you && nr.needs_you.length ? `<br><b>Needs you:</b> ${nr.needs_you.map(esc).join(' · ')}` : '') + '</div>' : '';
+      const gl = d.golive || [], glBody = document.getElementById('golive-body');
+      glBody.innerHTML = gl.length ? gl.map(g => `
+        <tr>
+          <td class="agent-col">${esc(g.agent)}</td>
+          <td>${g.days ?? 0} / ${g.need_days ?? 90}</td>
+          <td class="${cls(g.return_pct)}">${pct(g.return_pct)}</td>
+          <td class="${cls(g.benchmark_return_pct)}">${pct(g.benchmark_return_pct)}</td>
+          <td class="agent-col" style="color:${g.ready ? 'var(--gain)' : 'var(--text-dim)'}">${esc(g.status || '')}</td>
+        </tr>`).join('') : '<tr><td colspan="5" class="empty-state">No scorecard yet. The Night Run fills it in.</td></tr>';
       const cards = d.cards || [];
       if (!cards.length) { el.innerHTML = '<div class="empty-state">No report cards yet.</div>'; return; }
       el.innerHTML = '';
@@ -665,6 +683,7 @@
       meta.textContent = 'Paper trades only';
       night.innerHTML = '';
       el.innerHTML = '<div class="empty-state">No report cards yet. The Night Run writes them each night.</div>';
+      document.getElementById('golive-body').innerHTML = '<tr><td colspan="5" class="empty-state">No scorecard yet. The Night Run fills it in.</td></tr>';
       console.warn('report cards skipped:', e.message || e);
     }
   }

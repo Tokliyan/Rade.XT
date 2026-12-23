@@ -69,6 +69,8 @@ class _EffectiveConfig:
     risk_per_trade: float
     stop_loss_pct: float
     take_profit_pct: float
+    fee_flat: float = 0.0
+    slippage_pct: float = 0.0
 
 
 def fetch_full_history(agent) -> dict:
@@ -152,6 +154,8 @@ def evaluate(agent, symbol_data: dict, family, params) -> dict:
             strategy=strategy,
             starting_balance=per_symbol_balance,
             fee_pct=agent.fee_pct,
+            fee_flat=agent.fee_flat,
+            slippage_pct=agent.slippage_pct,
             risk_per_trade=agent.risk_per_trade,
             stop_loss_pct=agent.stop_loss_pct,
             take_profit_pct=agent.take_profit_pct,

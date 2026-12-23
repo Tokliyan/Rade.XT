@@ -40,7 +40,9 @@ def run_backtest(df: pd.DataFrame, agent_config, symbol: str, log_path: str = "b
     .fee_pct, .risk_per_trade, .stop_loss_pct, .take_profit_pct)
     """
     strategy = agent_config.strategy
-    broker = PaperBroker(starting_balance=agent_config.starting_balance, fee_pct=agent_config.fee_pct, log_path=log_path)
+    broker = PaperBroker(starting_balance=agent_config.starting_balance, fee_pct=agent_config.fee_pct,
+                         fee_flat=getattr(agent_config, "fee_flat", 0.0),
+                         slippage_pct=getattr(agent_config, "slippage_pct", 0.0), log_path=log_path)
     risk = RiskManager(agent_config.risk_per_trade, agent_config.stop_loss_pct, agent_config.take_profit_pct)
 
     equity_curve = []
