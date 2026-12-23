@@ -18,10 +18,13 @@ detected from the trade log: when a trade's implied starting cash doesn't
 follow on from the previous trade's cash_after, the curve restarts there.
 """
 
+import json
 import os
 from datetime import datetime, timezone
 
 OUT_DIR = "report_cards"
+DASHBOARD_JSON = "reports/report_cards.json"   # committed to main; dashboard.html reads it
+MAX_POINTS = 150
 LOOKBACK_DAYS = 120
 MIN_DAYS = 10  # fewer daily points than this and the stats are noise
 
@@ -144,6 +147,9 @@ def headline(returns, equity):
         "total_return_pct": round((equity.iloc[-1] / equity.iloc[0] - 1) * 100, 2),
         "max_drawdown_pct": round(float(qs.stats.max_drawdown(returns)) * 100, 2),
         "sharpe": round(float(qs.stats.sharpe(returns)), 2),
+        "sortino": round(float(qs.stats.sortino(returns)), 2),
+        "best_day_pct": round(float(returns.max()) * 100, 2),
+        "worst_day_pct": round(float(returns.min()) * 100, 2),
         "win_days_pct": round(float(qs.stats.win_rate(returns)) * 100, 1),
     }
 
@@ -185,7 +191,9 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
                 cards.append({"agent": name, "note": f"only {len(returns)} days since its balance reset"})
                 continue
 
-            card = {"agent": name, **headline(returns, equity)}
+            card = {"agent": name, **headline(returns, equity),
+                    "from": str(equity.index[0].date()), "to": str(equity.index[-1].date()),
+                    "equity": _points(equity)}
             bench = None
             if bench_sym and bench_sym in closes and closes[bench_sym].notna().any():
                 b = closes[bench_sym].copy()
@@ -193,6 +201,7 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
                 bench = b.reindex(b.index.union(equity.index)).ffill().reindex(equity.index).pct_change().dropna()
                 card["benchmark"] = bench_sym
                 card["benchmark_return_pct"] = round(float((1 + bench).prod() - 1) * 100, 2)
+                card["benchmark_equity"] = _points(float(equity.iloc[0]) * (1 + bench).cumprod())
 
             path = os.path.join(out_dir, f"{name}.html")
             qs.reports.html(returns, benchmark=bench, output=path,
@@ -203,6 +212,40 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
         except Exception as e:
             errors.append(f"{name}: {e}")
     return {"cards": cards, "errors": errors}
+
+
+def _points(series):
+    """[[date, value], ...] thinned to at most MAX_POINTS for the dashboard chart."""
+    step = max(1, -(-len(series) // MAX_POINTS))
+    pts = series.iloc[::step]
+    if pts.index[-1] != series.index[-1]:
+        pts = series.iloc[list(range(0, len(series), step)) + [len(series) - 1]]
+    return [[str(d.date()), round(float(v), 4)] for d, v in pts.items()]
+
+
+def write_dashboard_json(cards, night_report=None, path=DASHBOARD_JSON, now=None):
+    """Small JSON the dashboard reads straight from GitHub. Full HTML cards stay in the run artifact."""
+    now = now or datetime.now(timezone.utc)
+    run = os.getenv("GITHUB_RUN_ID")
+    run_url = (f"{os.getenv('GITHUB_SERVER_URL', 'https://github.com')}/{os.getenv('GITHUB_REPOSITORY')}/actions/runs/{run}"
+               if run and os.getenv("GITHUB_REPOSITORY") else None)
+    payload = {
+        "generated_utc": now.strftime("%Y-%m-%d %H:%M"),
+        "paper_only": True,
+        "full_cards_url": run_url,
+        "cards": [{k: v for k, v in c.items() if k != "file"} for c in (cards.get("cards") or [])],
+        "errors": cards.get("errors") or [],
+    }
+    if night_report:
+        payload["night_run"] = {
+            "status": night_report.get("status"),
+            "summary": night_report.get("summary"),
+            "needs_you": night_report.get("needs_you") or [],
+        }
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w") as f:
+        json.dump(payload, f, indent=1, default=str)
+    return path
 
 
 def summary_line(cards):

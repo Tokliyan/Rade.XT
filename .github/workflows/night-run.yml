@@ -10,6 +10,9 @@ on:
     - cron: "0 11 * * *"    # 11:00 UTC = 10pm Sydney (AEDT). GitHub starts scheduled runs hours late (seen: 6-10h), so this has to be early to land before the 5:52am Morning Check
   workflow_dispatch: {}
 
+permissions:
+  contents: write   # only to commit reports/report_cards.json for the dashboard
+
 jobs:
   night-run:
     runs-on: ubuntu-latest
@@ -37,6 +40,21 @@ jobs:
           JARVIS_URL: https://jarvis-aio.onrender.com
           TESTS_OUTCOME: ${{ steps.tests.outcome }}
         run: python nightly_review.py
+
+      - name: Commit dashboard report cards
+        if: always()
+        run: |
+          [ -f reports/report_cards.json ] || exit 0
+          git config user.name "rade-xt-night-run"
+          git config user.email "night-run@users.noreply.github.com"
+          git add reports/report_cards.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Night Run: report cards for the dashboard"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          echo "::warning::could not push report cards after 3 tries"
 
       - name: Upload agent report cards
         if: always()

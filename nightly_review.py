@@ -303,6 +303,11 @@ def main():
 
     report = build_report(tests_outcome, agents, refinements, errors, cards)
     print("\n" + json.dumps(report, indent=2, default=str))
+    try:
+        from report_cards import write_dashboard_json
+        write_dashboard_json(cards or {}, report)   # dashboard panel; the workflow commits it
+    except Exception as e:
+        print(f"dashboard JSON not written: {e}")
     post_report(report)
     return 0
 

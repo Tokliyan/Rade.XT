@@ -171,6 +171,18 @@
 
   .empty-state { color: var(--text-faint); font-size: 13px; padding: 24px 0; }
   .error-state { color: var(--loss); font-size: 13px; padding: 16px; background: var(--panel); border: 1px solid var(--hairline); border-radius: 6px; }
+
+  /* report cards + AI contest (read from GitHub, written by the Night Run / AI Contest workflows) */
+  .section-meta { font-size: 12px; color: var(--text-faint); font-family: var(--font-num); margin: -8px 0 14px; }
+  .section-meta a { color: var(--text-dim); }
+  .rc-card .vs { font-size: 12px; color: var(--text-dim); margin: 6px 0 8px; }
+  .rc-card canvas { width: 100%; height: 70px; display: block; margin: 6px 0 10px; }
+  .rc-card .row { display: flex; justify-content: space-between; font-size: 12px; padding: 3px 0; color: var(--text-dim); }
+  .rc-card .row span:last-child { font-family: var(--font-num); color: var(--text); }
+  .rc-card .note { font-size: 13px; color: var(--text-faint); padding: 8px 0; }
+  .night-line { background: var(--panel); border: 1px solid var(--hairline); border-radius: 6px; padding: 12px 16px; font-size: 13px; color: var(--text-dim); margin-bottom: 28px; line-height: 1.5; }
+  .night-line b { color: var(--text); font-weight: 500; }
+  .gain { color: var(--gain); } .loss { color: var(--loss); }
 </style>
 </head>
 <body>
@@ -188,6 +200,19 @@
   <div class="agents" id="agents">
     <div class="empty-state">Loading agents…</div>
   </div>
+
+  <h2>Report cards</h2>
+  <div class="section-meta" id="cards-meta">Paper trades only · loading…</div>
+  <div id="night-line"></div>
+  <div class="agents" id="report-cards"><div class="empty-state">Loading report cards…</div></div>
+
+  <h2>AI contest strategies</h2>
+  <div class="section-meta" id="contest-meta">Paper test · loading…</div>
+  <table>
+    <thead><tr><th>Strategy</th><th>Trades</th><th>Return a year</th><th>Worst drop</th><th>Calmar</th><th>$100 paper now</th></tr></thead>
+    <tbody id="contest-body"><tr><td colspan="6" class="empty-state">Loading scoreboard…</td></tr></tbody>
+  </table>
+  <div style="height:36px"></div>
 
   <h2>Recent trades</h2>
   <table>
@@ -585,6 +610,90 @@
       document.getElementById('digest').innerHTML = '';
     }
   }
+
+  // --- report cards + AI contest: plain JSON files committed to the public repo by
+  // the Night Run (reports/report_cards.json) and the AI Contest workflow
+  // (research/ai_contest/results/scoreboard.json). Display only, paper only.
+  const RAW = 'https://raw.githubusercontent.com/Tokliyan/rade.xt/main/';
+  const pct = (n, sign = true) => n == null ? '—' : `${sign && n > 0 ? '+' : ''}${Number(n).toFixed(1)}%`;
+  const cls = n => n == null ? '' : (n >= 0 ? 'gain' : 'loss');
+
+  async function getJson(path) {
+    const r = await fetch(RAW + path + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+    return r.json();
+  }
+
+  async function loadReportCards() {
+    const el = document.getElementById('report-cards'), meta = document.getElementById('cards-meta');
+    const night = document.getElementById('night-line');
+    try {
+      const d = await getJson('reports/report_cards.json');
+      meta.innerHTML = `Paper trades only · QuantStats · updated ${esc(d.generated_utc)} UTC` +
+        (d.full_cards_url ? ` · <a href="${esc(d.full_cards_url)}" target="_blank" rel="noopener">full cards (Night Run files)</a>` : '');
+      const nr = d.night_run;
+      night.innerHTML = nr ? `<div class="night-line"><b>Last Night Run (${esc(nr.status || '')}):</b> ${esc(nr.summary || '')}` +
+        (nr.needs_you && nr.needs_you.length ? `<br><b>Needs you:</b> ${nr.needs_you.map(esc).join(' · ')}` : '') + '</div>' : '';
+      const cards = d.cards || [];
+      if (!cards.length) { el.innerHTML = '<div class="empty-state">No report cards yet.</div>'; return; }
+      el.innerHTML = '';
+      cards.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'agent-card rc-card';
+        const label = STRATEGY_LABELS[c.agent] || '';
+        if (c.total_return_pct == null) {
+          div.innerHTML = `<div class="name">${esc(c.agent)}</div><div class="strategy">${esc(label)}</div><div class="note">${esc(c.note || 'No card yet.')}</div>`;
+        } else {
+          const rows = [
+            ['Days', `${c.days} (${esc(c.from)} to ${esc(c.to)})`],
+            ['Worst drop', pct(c.max_drawdown_pct, false)],
+            ['Sharpe / Sortino', `${c.sharpe} / ${c.sortino ?? '—'}`],
+            ['Up days', pct(c.win_days_pct, false)],
+            ['Best / worst day', `${pct(c.best_day_pct)} / ${pct(c.worst_day_pct)}`],
+          ];
+          div.innerHTML = `<div class="top"><div><div class="name">${esc(c.agent)}</div><div class="strategy">${esc(label)}</div></div>
+              <div class="${cls(c.total_return_pct)}" style="font-family:var(--font-num)">${pct(c.total_return_pct)}</div></div>
+            ${c.benchmark ? `<div class="vs">Just holding ${esc(c.benchmark)}: <span class="${cls(c.benchmark_return_pct)}">${pct(c.benchmark_return_pct)}</span></div>` : ''}
+            <canvas></canvas>
+            ${rows.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join('')}`;
+          const values = (c.equity || []).map(p => p[1]);
+          requestAnimationFrame(() => drawSparkline(div.querySelector('canvas'), values));
+        }
+        el.appendChild(div);
+      });
+    } catch (e) {
+      meta.textContent = 'Paper trades only';
+      night.innerHTML = '';
+      el.innerHTML = '<div class="empty-state">No report cards yet. The Night Run writes them each night.</div>';
+      console.warn('report cards skipped:', e.message || e);
+    }
+  }
+
+  async function loadContest() {
+    const body = document.getElementById('contest-body'), meta = document.getElementById('contest-meta');
+    try {
+      const d = await getJson('research/ai_contest/results/scoreboard.json');
+      meta.textContent = `Paper test since ${d.paper_start} · AI-built strategies from Revelio Trading's video · updated ${d.generated_utc} UTC`;
+      const rows = Object.entries(d.strategies || {}).map(([name, s]) => ({ name, u: s.unseen || {}, p: s.paper || {}, what: s.what }));
+      rows.sort((a, b) => (b.u.calmar ?? -99) - (a.u.calmar ?? -99));
+      body.innerHTML = rows.map(r => `
+        <tr>
+          <td class="agent-col" title="${esc(r.what || '')}">${esc(r.name)}</td>
+          <td>${r.u.trades ?? '—'}</td>
+          <td class="${cls(r.u.yearly_return_pct)}">${pct(r.u.yearly_return_pct)}</td>
+          <td>${pct(r.u.max_drawdown_pct, false)}</td>
+          <td>${r.u.calmar ?? '—'}</td>
+          <td>${r.p.rade_100_account != null ? fmtUsd(r.p.rade_100_account) : '—'}</td>
+        </tr>`).join('');
+    } catch (e) {
+      body.innerHTML = '<tr><td colspan="6" class="empty-state">Scoreboard not available yet.</td></tr>';
+      console.warn('contest skipped:', e.message || e);
+    }
+  }
+
+  loadReportCards();
+  loadContest();
+  setInterval(() => { loadReportCards(); loadContest(); }, 600000); // these change once a day
 
   load();
   setInterval(load, 60000); // auto-refresh every minute while the tab is open

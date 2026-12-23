@@ -85,3 +85,20 @@ def test_missing_prices_are_flagged_not_valued_at_zero():
     start, book = rc.rebuild_daily_book([t(3, "buy", 0.5, 100.0, 50.0)], 100.0)
     eq = rc.equity_series(book, start, pd.DataFrame(), date(2026, 11, 10), 100.0, crypto=False)
     assert eq.attrs["missing_prices"] == ["CBA.AX"]
+
+
+def test_dashboard_json_is_small_and_drops_file_paths(tmp_path):
+    import json
+    cards = {"cards": [{"agent": "a", "total_return_pct": 1.0, "file": "report_cards/a.html",
+                        "equity": [["2026-11-01", 100.0]]}], "errors": []}
+    path = rc.write_dashboard_json(cards, {"status": "ok", "summary": "s", "needs_you": []},
+                                   path=str(tmp_path / "r.json"))
+    d = json.load(open(path))
+    assert d["paper_only"] and d["night_run"]["status"] == "ok"
+    assert "file" not in d["cards"][0] and d["cards"][0]["equity"] == [["2026-11-01", 100.0]]
+
+
+def test_points_thins_long_series_and_keeps_last_day():
+    s = pd.Series(range(400), index=pd.date_range("2026-01-01", periods=400, freq="D"), dtype=float)
+    pts = rc._points(s)
+    assert len(pts) <= rc.MAX_POINTS + 1 and pts[-1][1] == 399.0
