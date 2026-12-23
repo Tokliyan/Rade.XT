@@ -12,7 +12,10 @@ the test suite (see .github/workflows/night-run.yml):
                If — and only if — it clears every gate in decide() below, the
                new parameters are AUTO-APPLIED to that PAPER agent by writing
                an override row that main.py picks up on its next tick.
-  4. REPORT  — POSTs a summary to JARVIS (Daily Status → Night run).
+  4. CARDS   — QuantStats report card per agent (report_cards.py): rebuilt
+               from paper trades, saved as HTML for the "agent-report-cards"
+               artifact, headline numbers added to the report. Read-only.
+  5. REPORT  — POSTs a summary to JARVIS (Daily Status → Night run).
 
 Safety, all enforced in code rather than trusted to the schedule:
   - Never applies anything while PAPER_TRADING is False.
@@ -182,7 +185,7 @@ def agent_snapshot(state_rows, trades, now=None):
 
 # -------------------------------------------------------------------- report
 
-def build_report(tests_outcome, agents, refinements, errors):
+def build_report(tests_outcome, agents, refinements, errors, cards=None):
     needs = []
     status = "ok"
 
@@ -217,13 +220,22 @@ def build_report(tests_outcome, agents, refinements, errors):
         parts.append("no settings changed")
     if paused:
         parts.append(f"circuit breaker paused {', '.join(paused)}")
+    cards = cards or {}
+    try:
+        from report_cards import summary_line
+        line = summary_line(cards.get("cards") or [])
+        if line:
+            parts.append(line)
+    except Exception:
+        pass
 
     return {
         "section": "rade",
         "status": status,
         "summary": "; ".join(parts) + ".",
         "needs_you": list(dict.fromkeys(needs)),
-        "details": {"agents": agents, "refinements": refinements, "errors": errors},
+        "details": {"agents": agents, "refinements": refinements, "errors": errors,
+                    "report_cards": cards.get("cards") or [], "report_card_errors": cards.get("errors") or []},
     }
 
 
@@ -279,7 +291,17 @@ def main():
                 refinements.append({"agent": name, "applied": False, "error": str(e)})
             print(json.dumps(refinements[-1], default=str)[:600])
 
-    report = build_report(tests_outcome, agents, refinements, errors)
+    cards = {}
+    if store:
+        print("\n=== report cards ===")
+        try:
+            from report_cards import build_cards
+            cards = build_cards(store, AGENTS_BY_NAME)
+        except Exception as e:
+            cards = {"cards": [], "errors": [f"report cards failed: {e}"]}
+        print(json.dumps(cards, default=str)[:1500])
+
+    report = build_report(tests_outcome, agents, refinements, errors, cards)
     print("\n" + json.dumps(report, indent=2, default=str))
     post_report(report)
     return 0

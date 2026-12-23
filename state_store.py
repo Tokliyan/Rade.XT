@@ -131,6 +131,18 @@ class SupabaseStateStore:
         res = self.client.table("trades").select("*").gte("timestamp", iso_ts).order("timestamp").execute()
         return res.data or []
 
+    def trades_for_agent(self, agent_name: str, page: int = 1000):
+        """Every trade for one agent, oldest first (read-only; used by report_cards.py)."""
+        rows, start = [], 0
+        while True:
+            res = (self.client.table("trades").select("*").eq("agent_name", agent_name)
+                   .order("timestamp").range(start, start + page - 1).execute())
+            batch = res.data or []
+            rows.extend(batch)
+            if len(batch) < page:
+                return rows
+            start += page
+
     def all_agent_state(self):
         res = self.client.table("agent_state").select("*").execute()
         return res.data or []

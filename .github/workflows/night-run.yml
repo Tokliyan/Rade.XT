@@ -22,7 +22,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt pytest
+        run: pip install -r requirements.txt pytest "quantstats>=0.0.64"   # quantstats only here: report cards, not needed by the 30-min ticks
 
       - name: Tests
         id: tests
@@ -37,3 +37,12 @@ jobs:
           JARVIS_URL: https://jarvis-aio.onrender.com
           TESTS_OUTCOME: ${{ steps.tests.outcome }}
         run: python nightly_review.py
+
+      - name: Upload agent report cards
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: agent-report-cards
+          path: report_cards/
+          retention-days: 14
+          if-no-files-found: ignore
