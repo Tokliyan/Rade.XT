@@ -196,7 +196,8 @@ def golive_row(name, equity, bench_close, end_day, costs_since, min_days, note=N
     if row["ready"]:
         row["status"] = "passed: beat the market after costs for 3 months"
     elif days < min_days:
-        row["status"] = f"not yet: {days} of {min_days} days" + ("" if beats else ", behind the market so far")
+        behind = "benchmark_return_pct" in row and row["return_pct"] < row["benchmark_return_pct"]
+        row["status"] = f"not yet: {days} of {min_days} days" + (", behind the market so far" if behind else "")
     else:
         row["status"] = "behind the market after costs"
     return row
