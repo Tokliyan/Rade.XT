@@ -131,7 +131,8 @@ def _download_closes(symbols, start, end):
 
     if not symbols:
         return pd.DataFrame()
-    data = yf.download(sorted(symbols), start=str(start), end=str(end), interval="1d",
+    day = lambda d: pd.Timestamp(d).strftime("%Y-%m-%d")  # yfinance wants plain dates, not "... 00:00:00"
+    data = yf.download(sorted(symbols), start=day(start), end=day(end), interval="1d",
                        auto_adjust=True, progress=False, threads=False)
     close = data["Close"] if "Close" in data else data
     if isinstance(close, pd.Series):

@@ -102,3 +102,14 @@ def test_points_thins_long_series_and_keeps_last_day():
     s = pd.Series(range(400), index=pd.date_range("2026-01-01", periods=400, freq="D"), dtype=float)
     pts = rc._points(s)
     assert len(pts) <= rc.MAX_POINTS + 1 and pts[-1][1] == 399.0
+
+
+def test_download_passes_plain_dates(monkeypatch):
+    import sys, types
+    seen = {}
+    def fake_download(syms, start, end, **kw):
+        seen.update(start=start, end=end)
+        return pd.DataFrame({"Close": [1.0]}, index=pd.to_datetime(["2026-11-03"]))
+    monkeypatch.setitem(sys.modules, "yfinance", types.SimpleNamespace(download=fake_download))
+    rc._download_closes({"CBA.AX"}, pd.Timestamp("2026-08-15"), pd.Timestamp("2026-12-24"))
+    assert seen == {"start": "2026-08-15", "end": "2026-12-24"}
