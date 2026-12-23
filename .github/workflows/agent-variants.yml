@@ -1,0 +1,63 @@
+name: Agent Variant Tests
+
+# Paper research only (research/agent_variants/run_variants.py): replays the real agents with
+# real costs on Yahoo's free hourly history, with and without a trend filter, a Kronos vote and a
+# crypto market check, plus a Scrapling check of ASX announcements. Never touches Supabase, the
+# live agents, their settings, the dashboard or the paper/live switch. Manual only.
+#
+# The test job runs third-party code (Kronos, Scrapling) with a READ-ONLY token and no secrets;
+# a separate job commits only the results files.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          pip install -r requirements.txt "scrapling[fetchers]"
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install einops==0.8.1 huggingface_hub==0.33.1 safetensors==0.6.2 tqdm matplotlib
+          git clone --depth 1 https://github.com/shiyu-coder/Kronos /tmp/kronos
+          echo "Kronos commit: $(git -C /tmp/kronos rev-parse HEAD)"
+      - name: Run variant tests
+        run: |
+          python research/agent_variants/run_variants.py --kronos-dir /tmp/kronos --out research/agent_variants/results
+          cat research/agent_variants/results/variants.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-variants
+          path: research/agent_variants/results/
+
+  commit:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: agent-variants
+          path: research/agent_variants/results/
+      - name: Commit results
+        run: |
+          git config user.name "rade-xt-research"
+          git config user.email "research@users.noreply.github.com"
+          git add research/agent_variants/results
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Agent variant tests: results"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
