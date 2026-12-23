@@ -1,0 +1,33 @@
+{
+ "generated_utc": "2026-12-23 01:46",
+ "paper_only": true,
+ "full_cards_url": "https://github.com/Tokliyan/Rade.XT/actions/runs/51220952280",
+ "cards": [
+  {
+   "agent": "asx_bluechip_steady",
+   "note": "no prices for BHP.AX, CBA.AX"
+  },
+  {
+   "agent": "asx_smallcap_growth",
+   "note": "no prices for LTR.AX, PLS.AX"
+  },
+  {
+   "agent": "crypto_store_of_value",
+   "note": "no prices for BTC-USD, PAXG-USD"
+  },
+  {
+   "agent": "news_sentiment_asx",
+   "note": "no trades yet"
+  },
+  {
+   "agent": "news_sentiment_crypto",
+   "note": "no prices for BTC-USD"
+  }
+ ],
+ "errors": [],
+ "night_run": {
+  "status": "warn",
+  "summary": "Tests passed; 4 paper trades in 24h across 5 agents; no settings changed.",
+  "needs_you": []
+ }
+}
