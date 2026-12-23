@@ -1,0 +1,273 @@
+{
+ "generated_utc": "2026-12-23 02:37",
+ "agents": {
+  "asx_bluechip_steady": {
+   "baseline": {
+    "from": "2024-02-15",
+    "to": "2026-12-23",
+    "return_pct": -92.39,
+    "max_drawdown_pct": 92.39,
+    "older_half_pct": -92.39,
+    "newer_half_pct": 0.0,
+    "trades": 30,
+    "buys_blocked": 0,
+    "costs_paid": 90.0,
+    "emptied_by_costs": [
+     "CBA.AX",
+     "BHP.AX"
+    ]
+   },
+   "old_costs": {
+    "from": "2024-02-15",
+    "to": "2026-12-23",
+    "return_pct": -9.94,
+    "max_drawdown_pct": 14.35,
+    "older_half_pct": -6.74,
+    "newer_half_pct": -3.43,
+    "trades": 406,
+    "buys_blocked": 0,
+    "costs_paid": 12.43,
+    "emptied_by_costs": []
+   },
+   "trend": {
+    "from": "2024-02-15",
+    "to": "2026-12-23",
+    "return_pct": -97.42,
+    "max_drawdown_pct": 97.42,
+    "older_half_pct": -48.01,
+    "newer_half_pct": -95.04,
+    "trades": 32,
+    "buys_blocked": 63,
+    "costs_paid": 96.0,
+    "emptied_by_costs": [
+     "CBA.AX",
+     "BHP.AX"
+    ]
+   },
+   "kronos": {
+    "from": "2024-02-15",
+    "to": "2026-12-23",
+    "return_pct": -92.61,
+    "max_drawdown_pct": 92.61,
+    "older_half_pct": -92.61,
+    "newer_half_pct": 0.0,
+    "trades": 30,
+    "buys_blocked": 11,
+    "costs_paid": 90.0,
+    "emptied_by_costs": [
+     "CBA.AX",
+     "BHP.AX"
+    ]
+   },
+   "just_holding": {
+    "from": "2024-02-09",
+    "to": "2026-12-23",
+    "return_pct": 31.81,
+    "max_drawdown_pct": 14.25,
+    "older_half_pct": 20.26,
+    "newer_half_pct": 9.6
+   }
+  },
+  "asx_smallcap_growth": {
+   "baseline": {
+    "from": "2024-02-15",
+    "to": "2026-12-23",
+    "return_pct": -93.01,
+    "max_drawdown_pct": 93.01,
+    "older_half_pct": -93.01,
+    "newer_half_pct": 0.0,
+    "trades": 32,
+    "buys_blocked": 0,
+    "costs_paid": 96.0,
+    "emptied_by_costs": [
+     "PLS.AX",
+     "LTR.AX"
+    ]
+   },
+   "old_costs": {
+    "from": "2024-02-15",
+    "to": "2026-12-23",
+    "return_pct": -38.82,
+    "max_drawdown_pct": 43.9,
+    "older_half_pct": -25.59,
+    "newer_half_pct": -17.77,
+    "trades": 730,
+    "buys_blocked": 0,
+    "costs_paid": 14.98,
+    "emptied_by_costs": []
+   },
+   "kronos": {
+    "from": "2024-02-15",
+    "to": "2026-12-23",
+    "return_pct": -95.8,
+    "max_drawdown_pct": 95.8,
+    "older_half_pct": -95.8,
+    "newer_half_pct": 0.0,
+    "trades": 32,
+    "buys_blocked": 117,
+    "costs_paid": 96.0,
+    "emptied_by_costs": [
+     "PLS.AX",
+     "LTR.AX"
+    ]
+   },
+   "just_holding": {
+    "from": "2024-02-09",
+    "to": "2026-12-23",
+    "return_pct": -33.94,
+    "max_drawdown_pct": 72.59,
+    "older_half_pct": -29.29,
+    "newer_half_pct": -6.57
+   }
+  },
+  "crypto_store_of_value": {
+   "baseline": {
+    "from": "2024-12-25",
+    "to": "2026-12-23",
+    "return_pct": -51.2,
+    "max_drawdown_pct": 51.83,
+    "older_half_pct": -31.5,
+    "newer_half_pct": -28.76,
+    "trades": 1339,
+    "buys_blocked": 0,
+    "costs_paid": 32.8,
+    "emptied_by_costs": []
+   },
+   "regime": {
+    "from": "2024-12-25",
+    "to": "2026-12-23",
+    "return_pct": -25.46,
+    "max_drawdown_pct": 25.6,
+    "older_half_pct": -17.71,
+    "newer_half_pct": -9.42,
+    "trades": 400,
+    "buys_blocked": 470,
+    "costs_paid": 11.51,
+    "emptied_by_costs": []
+   },
+   "kronos": {
+    "from": "2024-12-25",
+    "to": "2026-12-23",
+    "return_pct": -32.41,
+    "max_drawdown_pct": 35.32,
+    "older_half_pct": -19.94,
+    "newer_half_pct": -15.58,
+    "trades": 763,
+    "buys_blocked": 288,
+    "costs_paid": 20.84,
+    "emptied_by_costs": []
+   },
+   "just_holding": {
+    "from": "2024-12-24",
+    "to": "2026-12-23",
+    "return_pct": -7.9,
+    "max_drawdown_pct": 39.34,
+    "older_half_pct": 29.91,
+    "newer_half_pct": -29.11
+   }
+  }
+ },
+ "kronos": "loaded in 2s; 706 forecasts, 0.2s each",
+ "news": {
+  "window_days": 30,
+  "rows": [
+   {
+    "code": "WES",
+    "yfinance_headlines": 10,
+    "asx_announcements_30d": 5,
+    "asx_price_sensitive_30d": 0,
+    "asx_latest": [
+     [
+      "2026-12-14",
+      "Wesfarmers cyber security update"
+     ],
+     [
+      "2026-12-10",
+      "Wesfarmers cyber security update"
+     ],
+     [
+      "2026-12-08",
+      "2026 Tax Contribution Report"
+     ]
+    ],
+    "http_status": 200
+   },
+   {
+    "code": "CBA",
+    "yfinance_headlines": 10,
+    "asx_announcements_30d": 5,
+    "asx_price_sensitive_30d": 0,
+    "asx_latest": [
+     [
+      "2026-12-16",
+      "Dividend/Distribution - CBAPM"
+     ],
+     [
+      "2026-12-16",
+      "Dividend/Distribution - CBAPL"
+     ],
+     [
+      "2026-12-16",
+      "Dividend/Distribution - CBAPK"
+     ]
+    ],
+    "http_status": 200
+   },
+   {
+    "code": "BHP",
+    "yfinance_headlines": 10,
+    "asx_announcements_30d": 1,
+    "asx_price_sensitive_30d": 0,
+    "asx_latest": [
+     [
+      "2026-12-03",
+      "BHP approves Vicuna Stage 1 copper project and investment"
+     ]
+    ],
+    "http_status": 200
+   },
+   {
+    "code": "PLS",
+    "yfinance_headlines": 10,
+    "asx_announcements_30d": 5,
+    "asx_price_sensitive_30d": 0,
+    "asx_latest": [
+     [
+      "2026-12-21",
+      "Becoming a substantial holder from MS"
+     ],
+     [
+      "2026-12-17",
+      "Ceasing to be a substantial holder from MS"
+     ],
+     [
+      "2026-12-17",
+      "Change in substantial holding from MUFG"
+     ]
+    ],
+    "http_status": 200
+   },
+   {
+    "code": "LTR",
+    "yfinance_headlines": 10,
+    "asx_announcements_30d": 5,
+    "asx_price_sensitive_30d": 1,
+    "asx_latest": [
+     [
+      "2026-12-11",
+      "Ceasing to be a substantial holder"
+     ],
+     [
+      "2026-12-10",
+      "Change in substantial holding"
+     ],
+     [
+      "2026-12-04",
+      "S&P DJI Announces December 2026 Quarterly Rebalance"
+     ]
+    ],
+    "http_status": 200
+   }
+  ]
+ }
+}
