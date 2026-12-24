@@ -1,16 +1,16 @@
 # AI contest strategies: scoreboard
 
-Updated 2026-12-23 03:31 UTC. Paper only. Strategies copied from [Revelio Trading's repo](https://github.com/Revelio-Trading/ai-trading-contest) (MIT) and run by the video's own judge on free Yahoo data. Ranked by Calmar (yearly return / worst drop), like the video. Not financial advice.
+Updated 2026-12-24 03:36 UTC. Paper only. Strategies copied from [Revelio Trading's repo](https://github.com/Revelio-Trading/ai-trading-contest) (MIT) and run by the video's own judge on free Yahoo data. Ranked by Calmar (yearly return / worst drop), like the video. Not financial advice.
 
 ## Unseen years (2021 to now)
 
 | Rank | Strategy | Covers | Return a year | Worst drop | Calmar | Calmar, double fees | Trades | Last 2 years | Pause rule |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **claude** | 2026-10-02 to 2026-12-23 | 48.4% | 6.8% | 7.16 | 3.74 | 88 | $928 | on |
-| 2 | **chatgpt** | 2026-10-02 to 2026-12-22 | 18.3% | 12.6% | 1.45 | 1.19 | 18 | $383 | on |
-| 3 | **grok** | 2021-01-01 to 2026-12-21 | 13.1% | 14.3% | 0.91 | 0.91 | 130 | $4,656 | on |
-| 4 | **gemini** | 2021-01-01 to 2026-12-22 | -8.9% | 67.7% | -0.13 | -0.15 | 697 | $2,210 | on |
-| | S&P 500 bought and held | 2021-01-04 to 2026-12-22 | 12.1% | 25.4% | 0.48 | | | | |
+| 1 | **claude** | 2026-10-02 to 2026-12-24 | 51.1% | 6.8% | 7.57 | 4.05 | 89 | $986 | on |
+| 2 | **chatgpt** | 2026-10-02 to 2026-12-23 | 18.0% | 12.6% | 1.43 | 1.17 | 18 | $383 | on |
+| 3 | **grok** | 2021-01-01 to 2026-12-23 | 13.0% | 14.3% | 0.91 | 0.90 | 131 | $4,634 | on |
+| 4 | **gemini** | 2021-01-01 to 2026-12-23 | -9.2% | 67.7% | -0.14 | -0.15 | 698 | $2,168 | on |
+| | S&P 500 bought and held | 2021-01-04 to 2026-12-23 | 12.3% | 25.4% | 0.48 | | | | |
 
 Claude and ChatGPT trade 5-minute bars, which Yahoo keeps for 60 days only, so their row covers the 5-minute history cached so far, not 2021 onwards. It grows every day. A short window has a noisy Calmar.
 
@@ -18,10 +18,11 @@ Claude and ChatGPT trade 5-minute bars, which Yahoo keeps for 60 days only, so t
 
 | Strategy | $100 account now | Return | Worst drop | Trades |
 | --- | --- | --- | --- | --- |
-| claude | $101.22 | 1.2% | 0.0% | 1 |
-| grok | no new bars yet | | | |
-| gemini | $100.00 | 0.0% | 0.0% | 0 |
+| claude | $101.75 | 1.8% | 0.0% | 2 |
+| grok | $100.00 | 0.0% | 0.0% | 0 |
+| gemini | $98.40 | -1.6% | 1.6% | 1 |
 | chatgpt | $100.00 | 0.0% | 0.0% | 0 |
+| S&P 500 bought and held | $100.82 | 0.8% | 0.0% | |
 
 ## Training years (2012 to 2020, daily strategies)
 
