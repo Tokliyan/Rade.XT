@@ -1,20 +1,20 @@
 {
- "generated_utc": "2026-12-27 17:19",
+ "generated_utc": "2026-12-28 21:24",
  "paper_only": true,
- "full_cards_url": "https://github.com/Tokliyan/Rade.XT/actions/runs/52143557598",
+ "full_cards_url": "https://github.com/Tokliyan/Rade.XT/actions/runs/52388215730",
  "cards": [
   {
    "agent": "asx_bluechip_steady",
-   "days": 75,
+   "days": 76,
    "total_return_pct": 3.86,
    "max_drawdown_pct": 3.23,
-   "sharpe": 1.41,
-   "sortino": 2.31,
+   "sharpe": 1.4,
+   "sortino": 2.29,
    "best_day_pct": 1.9,
    "worst_day_pct": -1.6,
    "win_days_pct": 52.2,
    "from": "2026-09-11",
-   "to": "2026-12-25",
+   "to": "2026-12-28",
    "equity": [
     [
      "2026-09-11",
@@ -318,6 +318,10 @@
     ],
     [
      "2026-12-25",
+     103.857
+    ],
+    [
+     "2026-12-28",
      103.857
     ]
    ],
@@ -623,21 +627,25 @@
     [
      "2026-12-25",
      103.2684
+    ],
+    [
+     "2026-12-28",
+     103.2684
     ]
    ]
   },
   {
    "agent": "asx_smallcap_growth",
-   "days": 76,
+   "days": 77,
    "total_return_pct": -0.04,
    "max_drawdown_pct": 15.16,
    "sharpe": 0.14,
-   "sortino": 0.23,
+   "sortino": 0.22,
    "best_day_pct": 8.4,
    "worst_day_pct": -6.31,
    "win_days_pct": 46.7,
    "from": "2026-09-10",
-   "to": "2026-12-25",
+   "to": "2026-12-28",
    "equity": [
     [
      "2026-09-10",
@@ -945,6 +953,10 @@
     ],
     [
      "2026-12-25",
+     99.96
+    ],
+    [
+     "2026-12-28",
      99.96
     ]
    ],
@@ -1254,21 +1266,25 @@
     [
      "2026-12-25",
      102.3528
+    ],
+    [
+     "2026-12-28",
+     102.3528
     ]
    ]
   },
   {
    "agent": "crypto_store_of_value",
-   "days": 19,
+   "days": 20,
    "total_return_pct": 2.96,
    "max_drawdown_pct": 3.38,
-   "sharpe": 1.8,
-   "sortino": 3.47,
+   "sharpe": 1.75,
+   "sortino": 3.39,
    "best_day_pct": 4.63,
    "worst_day_pct": -2.65,
    "win_days_pct": 53.8,
    "from": "2026-12-08",
-   "to": "2026-12-27",
+   "to": "2026-12-28",
    "equity": [
     [
      "2026-12-08",
@@ -1349,10 +1365,14 @@
     [
      "2026-12-27",
      102.96
+    ],
+    [
+     "2026-12-28",
+     102.96
     ]
    ],
    "benchmark": "BTC-USD",
-   "benchmark_return_pct": 5.45,
+   "benchmark_return_pct": 3.17,
    "benchmark_equity": [
     [
      "2026-12-09",
@@ -1428,7 +1448,11 @@
     ],
     [
      "2026-12-27",
-     105.4523
+     104.1006
+    ],
+    [
+     "2026-12-28",
+     103.1714
     ]
    ]
   },
@@ -1438,66 +1462,66 @@
   },
   {
    "agent": "news_sentiment_crypto",
-   "note": "only 6 day(s) of trading so far, needs 10"
+   "note": "only 7 day(s) of trading so far, needs 10"
   }
  ],
  "golive": [
   {
    "agent": "asx_bluechip_steady",
    "need_days": 90,
-   "days": 4,
+   "days": 5,
    "since": "2026-12-23",
    "return_pct": 0.26,
    "benchmark_return_pct": 0.65,
    "beats_market": false,
    "ready": false,
-   "status": "not yet: 4 of 90 days, behind the market so far"
+   "status": "not yet: 5 of 90 days, behind the market so far"
   },
   {
    "agent": "asx_smallcap_growth",
    "need_days": 90,
-   "days": 4,
+   "days": 5,
    "since": "2026-12-23",
    "return_pct": 0.0,
    "benchmark_return_pct": 0.65,
    "beats_market": false,
    "ready": false,
-   "status": "not yet: 4 of 90 days, behind the market so far"
+   "status": "not yet: 5 of 90 days, behind the market so far"
   },
   {
    "agent": "crypto_store_of_value",
    "need_days": 90,
-   "days": 4,
+   "days": 5,
    "since": "2026-12-23",
    "return_pct": 0.0,
-   "benchmark_return_pct": 6.12,
+   "benchmark_return_pct": 3.83,
    "beats_market": false,
    "ready": false,
-   "status": "not yet: 4 of 90 days, behind the market so far"
+   "status": "not yet: 5 of 90 days, behind the market so far"
   },
   {
    "agent": "news_sentiment_asx",
    "need_days": 90,
-   "days": 4,
+   "days": 5,
    "status": "no trades yet",
    "ready": false
   },
   {
    "agent": "news_sentiment_crypto",
    "need_days": 90,
-   "days": 4,
+   "days": 5,
    "since": "2026-12-23",
    "return_pct": 3.14,
-   "benchmark_return_pct": 6.12,
+   "benchmark_return_pct": 3.83,
    "beats_market": false,
    "ready": false,
-   "status": "not yet: 4 of 90 days, behind the market so far"
+   "status": "not yet: 5 of 90 days, behind the market so far"
   }
  ],
  "errors": [],
  "night_run": {
   "status": "warn",
-  "summary": "Tests passed; 0 paper trades in 24h across 5 agents; no settings changed; report cards: asx_bluechip_steady +3.9% (worst drop 3.2%), asx_smallcap_growth -0.0% (worst drop 15.2%), crypto_store_of_value +3.0% (worst drop 3.4%).",
+  "summary": "Tests passed; 0 paper trades in 24h across 5 agents; refined asx_bluechip_steady \u2192 {'fast_period': 17, 'slow_period': 73}; report cards: asx_bluechip_steady +3.9% (worst drop 3.2%), asx_smallcap_growth -0.0% (worst drop 15.2%), crypto_store_of_value +3.0% (worst drop 3.4%).",
   "needs_you": []
  }
 }
