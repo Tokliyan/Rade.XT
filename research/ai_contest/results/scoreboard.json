@@ -1,5 +1,5 @@
 {
- "generated_utc": "2026-12-29 04:48",
+ "generated_utc": "2026-12-30 03:39",
  "paper_start": "2026-12-22",
  "source": "https://github.com/Revelio-Trading/ai-trading-contest (MIT), run on free Yahoo data",
  "strategies": {
@@ -8,73 +8,73 @@
    "timeframe": "5-minute",
    "unseen": {
     "from": "2026-10-02",
-    "to": "2026-12-29",
+    "to": "2026-12-30",
     "years": 0.24,
     "start_value": 10000.0,
-    "end_value": 10745.78,
-    "rade_100_account": 107.46,
-    "total_return_pct": 7.46,
-    "yearly_return_pct": 34.7,
+    "end_value": 10783.42,
+    "rade_100_account": 107.83,
+    "total_return_pct": 7.83,
+    "yearly_return_pct": 36.21,
     "max_drawdown_pct": 7.2,
-    "calmar": 4.82,
-    "trades": 93,
-    "win_rate_pct": 58.1,
-    "fees_usd": 286.95,
-    "last_2y_result_usd": 745.78,
+    "calmar": 5.03,
+    "trades": 96,
+    "win_rate_pct": 58.3,
+    "fees_usd": 298.44,
+    "last_2y_result_usd": 783.42,
     "would_pause": false,
     "account_dead": false,
     "by_year": [
      {
       "year": 2026,
-      "return_pct": 7.5
+      "return_pct": 7.8
      }
     ]
    },
    "unseen_double_costs": {
     "from": "2026-10-02",
-    "to": "2026-12-29",
+    "to": "2026-12-30",
     "years": 0.24,
     "start_value": 10000.0,
-    "end_value": 10405.16,
-    "rade_100_account": 104.05,
-    "total_return_pct": 4.05,
-    "yearly_return_pct": 17.88,
+    "end_value": 10428.29,
+    "rade_100_account": 104.28,
+    "total_return_pct": 4.28,
+    "yearly_return_pct": 18.75,
     "max_drawdown_pct": 8.54,
-    "calmar": 2.09,
-    "trades": 93,
-    "win_rate_pct": 57.0,
-    "fees_usd": 564.78,
-    "last_2y_result_usd": 405.16,
+    "calmar": 2.2,
+    "trades": 96,
+    "win_rate_pct": 57.3,
+    "fees_usd": 587.02,
+    "last_2y_result_usd": 428.29,
     "would_pause": false,
     "account_dead": false,
     "by_year": [
      {
       "year": 2026,
-      "return_pct": 4.1
+      "return_pct": 4.3
      }
     ]
    },
    "paper": {
     "from": "2026-12-22",
-    "to": "2026-12-29",
+    "to": "2026-12-30",
     "years": 0.02,
     "start_value": 10000.0,
-    "end_value": 9952.86,
-    "rade_100_account": 99.53,
-    "total_return_pct": -0.47,
-    "yearly_return_pct": -21.32,
+    "end_value": 9987.71,
+    "rade_100_account": 99.88,
+    "total_return_pct": -0.12,
+    "yearly_return_pct": -5.36,
     "max_drawdown_pct": 2.18,
-    "calmar": -9.77,
-    "trades": 6,
-    "win_rate_pct": 33.3,
-    "fees_usd": 17.09,
-    "last_2y_result_usd": -47.14,
+    "calmar": -2.46,
+    "trades": 9,
+    "win_rate_pct": 44.4,
+    "fees_usd": 27.73,
+    "last_2y_result_usd": -12.29,
     "would_pause": true,
     "account_dead": false,
     "by_year": [
      {
       "year": 2026,
-      "return_pct": -0.5
+      "return_pct": -0.1
      }
     ]
    }
@@ -144,15 +144,15 @@
    },
    "unseen": {
     "from": "2021-01-01",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 5.99,
     "start_value": 10000.0,
-    "end_value": 20783.73,
-    "rade_100_account": 207.84,
-    "total_return_pct": 107.84,
-    "yearly_return_pct": 12.99,
+    "end_value": 20743.42,
+    "rade_100_account": 207.43,
+    "total_return_pct": 107.43,
+    "yearly_return_pct": 12.95,
     "max_drawdown_pct": 14.32,
-    "calmar": 0.91,
+    "calmar": 0.9,
     "trades": 132,
     "win_rate_pct": 48.9,
     "fees_usd": 0.0,
@@ -182,19 +182,19 @@
      },
      {
       "year": 2026,
-      "return_pct": 107.8
+      "return_pct": 107.4
      }
     ]
    },
    "unseen_double_costs": {
     "from": "2021-01-01",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 5.99,
     "start_value": 10000.0,
-    "end_value": 20725.57,
-    "rade_100_account": 207.26,
-    "total_return_pct": 107.26,
-    "yearly_return_pct": 12.94,
+    "end_value": 20685.38,
+    "rade_100_account": 206.85,
+    "total_return_pct": 106.85,
+    "yearly_return_pct": 12.89,
     "max_drawdown_pct": 14.36,
     "calmar": 0.9,
     "trades": 132,
@@ -226,21 +226,21 @@
      },
      {
       "year": 2026,
-      "return_pct": 107.3
+      "return_pct": 106.9
      }
     ]
    },
    "paper": {
     "from": "2026-12-22",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 0.02,
     "start_value": 10000.0,
-    "end_value": 9998.03,
-    "rade_100_account": 99.98,
-    "total_return_pct": -0.02,
-    "yearly_return_pct": -1.03,
-    "max_drawdown_pct": 0.11,
-    "calmar": -9.7,
+    "end_value": 9978.65,
+    "rade_100_account": 99.79,
+    "total_return_pct": -0.21,
+    "yearly_return_pct": -9.39,
+    "max_drawdown_pct": 0.3,
+    "calmar": -31.29,
     "trades": 1,
     "win_rate_pct": null,
     "fees_usd": 0.0,
@@ -250,7 +250,7 @@
     "by_year": [
      {
       "year": 2026,
-      "return_pct": -0.0
+      "return_pct": -0.2
      }
     ]
    }
@@ -320,13 +320,13 @@
    },
    "unseen": {
     "from": "2021-01-01",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 5.99,
     "start_value": 10000.0,
-    "end_value": 5640.96,
-    "rade_100_account": 56.41,
-    "total_return_pct": -43.59,
-    "yearly_return_pct": -9.12,
+    "end_value": 5762.21,
+    "rade_100_account": 57.62,
+    "total_return_pct": -42.38,
+    "yearly_return_pct": -8.79,
     "max_drawdown_pct": 67.66,
     "calmar": -0.13,
     "trades": 699,
@@ -358,21 +358,21 @@
      },
      {
       "year": 2026,
-      "return_pct": -43.6
+      "return_pct": -42.4
      }
     ]
    },
    "unseen_double_costs": {
     "from": "2021-01-01",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 5.99,
     "start_value": 10000.0,
-    "end_value": 5190.0,
-    "rade_100_account": 51.9,
-    "total_return_pct": -48.1,
-    "yearly_return_pct": -10.37,
+    "end_value": 5301.44,
+    "rade_100_account": 53.01,
+    "total_return_pct": -46.99,
+    "yearly_return_pct": -10.05,
     "max_drawdown_pct": 69.35,
-    "calmar": -0.15,
+    "calmar": -0.14,
     "trades": 699,
     "win_rate_pct": 51.0,
     "fees_usd": 70.21,
@@ -402,21 +402,21 @@
      },
      {
       "year": 2026,
-      "return_pct": -48.1
+      "return_pct": -47.0
      }
     ]
    },
    "paper": {
     "from": "2026-12-22",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 0.02,
     "start_value": 10000.0,
-    "end_value": 9867.45,
-    "rade_100_account": 98.67,
-    "total_return_pct": -1.33,
-    "yearly_return_pct": -50.57,
+    "end_value": 10079.54,
+    "rade_100_account": 100.8,
+    "total_return_pct": 0.8,
+    "yearly_return_pct": 44.13,
     "max_drawdown_pct": 1.6,
-    "calmar": -31.57,
+    "calmar": 27.55,
     "trades": 2,
     "win_rate_pct": 0.0,
     "fees_usd": 0.0,
@@ -426,7 +426,7 @@
     "by_year": [
      {
       "year": 2026,
-      "return_pct": -1.3
+      "return_pct": 0.8
      }
     ]
    }
@@ -436,15 +436,15 @@
    "timeframe": "5-minute",
    "unseen": {
     "from": "2026-10-02",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 0.24,
     "start_value": 10000.0,
     "end_value": 10383.33,
     "rade_100_account": 103.83,
     "total_return_pct": 3.83,
-    "yearly_return_pct": 16.92,
+    "yearly_return_pct": 16.72,
     "max_drawdown_pct": 12.62,
-    "calmar": 1.34,
+    "calmar": 1.32,
     "trades": 18,
     "win_rate_pct": 61.1,
     "fees_usd": 0.0,
@@ -460,15 +460,15 @@
    },
    "unseen_double_costs": {
     "from": "2026-10-02",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 0.24,
     "start_value": 10000.0,
     "end_value": 10324.62,
     "rade_100_account": 103.25,
     "total_return_pct": 3.25,
-    "yearly_return_pct": 14.2,
+    "yearly_return_pct": 14.03,
     "max_drawdown_pct": 12.9,
-    "calmar": 1.1,
+    "calmar": 1.09,
     "trades": 18,
     "win_rate_pct": 61.1,
     "fees_usd": 0.0,
@@ -484,7 +484,7 @@
    },
    "paper": {
     "from": "2026-12-22",
-    "to": "2026-12-28",
+    "to": "2026-12-29",
     "years": 0.02,
     "start_value": 10000.0,
     "end_value": 10000.0,
@@ -519,19 +519,19 @@
   },
   "unseen": {
    "from": "2021-01-04",
-   "to": "2026-12-28",
-   "yearly_return_pct": 12.34,
+   "to": "2026-12-29",
+   "yearly_return_pct": 12.26,
    "max_drawdown_pct": 25.43,
-   "calmar": 0.49,
-   "total_return_pct": 100.48
+   "calmar": 0.48,
+   "total_return_pct": 99.79
   },
   "paper": {
    "from": "2026-12-22",
-   "to": "2026-12-28",
-   "yearly_return_pct": 130.16,
-   "max_drawdown_pct": 0.16,
-   "calmar": 808.7,
-   "total_return_pct": 1.38
+   "to": "2026-12-29",
+   "yearly_return_pct": 70.64,
+   "max_drawdown_pct": 0.51,
+   "calmar": 139.86,
+   "total_return_pct": 1.03
   }
  }
 }
