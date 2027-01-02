@@ -1,12 +1,12 @@
 # AI contest strategies: scoreboard
 
-Updated 2027-01-01 03:56 UTC. Paper only. Strategies copied from [Revelio Trading's repo](https://github.com/Revelio-Trading/ai-trading-contest) (MIT) and run by the video's own judge on free Yahoo data. Ranked by Calmar (yearly return / worst drop), like the video. Not financial advice.
+Updated 2027-01-02 03:37 UTC. Paper only. Strategies copied from [Revelio Trading's repo](https://github.com/Revelio-Trading/ai-trading-contest) (MIT) and run by the video's own judge on free Yahoo data. Ranked by Calmar (yearly return / worst drop), like the video. Not financial advice.
 
 ## Unseen years (2021 to now)
 
 | Rank | Strategy | Covers | Return a year | Worst drop | Calmar | Calmar, double fees | Trades | Last 2 years | Pause rule |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | **claude** | 2026-10-02 to 2027-01-01 | 35.0% | 7.2% | 4.86 | 2.08 | 98 | $777 | on |
+| 1 | **claude** | 2026-10-02 to 2027-01-01 | 34.6% | 7.2% | 4.81 | 2.06 | 98 | $777 | on |
 | 2 | **chatgpt** | 2026-10-02 to 2026-12-31 | 16.3% | 12.6% | 1.29 | 1.06 | 18 | $383 | on |
 | 3 | **grok** | 2021-01-01 to 2026-12-31 | 12.9% | 14.3% | 0.90 | 0.89 | 132 | $4,524 | on |
 | 4 | **gemini** | 2021-01-01 to 2026-12-31 | -8.9% | 67.7% | -0.13 | -0.15 | 699 | $2,199 | on |
