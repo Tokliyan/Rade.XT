@@ -1,6 +1,6 @@
 {
- "generated_utc": "2027-01-02 03:15",
- "sydney": "Sat 02 Jan, 02:15 PM",
+ "generated_utc": "2027-01-02 21:00",
+ "sydney": "Sun 03 Jan, 08:00 AM",
  "paper_only": true,
  "summary": "1 of 12 markets are in an uptrend the rule would hold (STW.AX). trend_portfolio: $1,000.00. trend_review: $1,000.00.",
  "agents": {
@@ -118,20 +118,20 @@
   },
   {
    "symbol": "BTC-USD",
-   "price": 49323.1875,
-   "as_of": "2026-12-31",
-   "vs_200_day_pct": -27.5,
-   "change_20_days_pct": 5.1,
+   "price": 47345.8477,
+   "as_of": "2027-01-01",
+   "vs_200_day_pct": -30.3,
+   "change_20_days_pct": -0.5,
    "rule_weight": 0.0,
    "trend_portfolio_value": 0.0,
    "trend_review_value": 0.0
   },
   {
    "symbol": "ETH-USD",
-   "price": 1597.6094,
-   "as_of": "2026-12-31",
-   "vs_200_day_pct": -21.4,
-   "change_20_days_pct": 10.3,
+   "price": 1548.7594,
+   "as_of": "2027-01-01",
+   "vs_200_day_pct": -23.8,
+   "change_20_days_pct": 6.2,
    "rule_weight": 0.0,
    "trend_portfolio_value": 0.0,
    "trend_review_value": 0.0
