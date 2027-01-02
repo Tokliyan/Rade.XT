@@ -1,0 +1,429 @@
+{
+ "generated_utc": "2027-01-02 02:22",
+ "paper_only": true,
+ "market": "us",
+ "title": "15 big US stocks",
+ "watchlist": [
+  "AAPL",
+  "MSFT",
+  "NVDA",
+  "AMZN",
+  "GOOGL",
+  "META",
+  "JPM",
+  "JNJ",
+  "XOM",
+  "PG",
+  "V",
+  "UNH",
+  "HD",
+  "KO",
+  "WMT"
+ ],
+ "errors": [],
+ "earnings_coverage": "15 of 15 stocks, 1350 reports (AAPL 88, MSFT 99, NVDA 67, AMZN 83, GOOGL 88, META 58, JPM 99, JNJ 99, XOM 99, PG 99, V 75, UNH 99, HD 99, KO 99, WMT 99)",
+ "starts": {
+  "AAPL": "2009-03-12",
+  "MSFT": "2009-03-12",
+  "NVDA": "2009-03-12",
+  "AMZN": "2009-03-12",
+  "GOOGL": "2009-03-12",
+  "META": "2013-07-31",
+  "JPM": "2009-03-12",
+  "JNJ": "2009-03-12",
+  "XOM": "2009-03-12",
+  "PG": "2009-03-12",
+  "V": "2009-05-28",
+  "UNH": "2009-03-12",
+  "HD": "2009-03-12",
+  "KO": "2009-03-12",
+  "WMT": "2009-03-12"
+ },
+ "event_study": {
+  "earn_beat": {
+   "whole": {
+    "events": 804,
+    "excess_20d_pct": -0.59,
+    "beat_normal_pct": 46.0,
+    "t_stat": -2.66
+   },
+   "older": {
+    "events": 703,
+    "excess_20d_pct": -0.55,
+    "beat_normal_pct": 46.0,
+    "t_stat": -2.37
+   },
+   "holdout": {
+    "events": 101,
+    "excess_20d_pct": -0.83,
+    "beat_normal_pct": 50.0,
+    "t_stat": -1.2
+   }
+  },
+  "earn_miss": {
+   "whole": {
+    "events": 117,
+    "excess_20d_pct": -1.72,
+    "beat_normal_pct": 44.0,
+    "t_stat": -2.53
+   },
+   "older": {
+    "events": 102,
+    "excess_20d_pct": -1.57,
+    "beat_normal_pct": 42.0,
+    "t_stat": -2.43
+   },
+   "holdout": {
+    "events": 15,
+    "excess_20d_pct": -1.75,
+    "beat_normal_pct": 53.0,
+    "t_stat": -0.59
+   }
+  },
+  "spike_down": {
+   "whole": {
+    "events": 1160,
+    "excess_20d_pct": 0.02,
+    "beat_normal_pct": 52.0,
+    "t_stat": 0.07
+   },
+   "older": {
+    "events": 1023,
+    "excess_20d_pct": -0.06,
+    "beat_normal_pct": 51.0,
+    "t_stat": -0.24
+   },
+   "holdout": {
+    "events": 137,
+    "excess_20d_pct": 0.74,
+    "beat_normal_pct": 58.0,
+    "t_stat": 0.8
+   }
+  },
+  "spike_up": {
+   "whole": {
+    "events": 975,
+    "excess_20d_pct": -0.38,
+    "beat_normal_pct": 48.0,
+    "t_stat": -1.55
+   },
+   "older": {
+    "events": 869,
+    "excess_20d_pct": -0.34,
+    "beat_normal_pct": 48.0,
+    "t_stat": -1.32
+   },
+   "holdout": {
+    "events": 106,
+    "excess_20d_pct": -0.71,
+    "beat_normal_pct": 46.0,
+    "t_stat": -0.85
+   }
+  },
+  "spike_up_trend": {
+   "whole": {
+    "events": 809,
+    "excess_20d_pct": -0.47,
+    "beat_normal_pct": 47.0,
+    "t_stat": -1.84
+   },
+   "older": {
+    "events": 735,
+    "excess_20d_pct": -0.44,
+    "beat_normal_pct": 48.0,
+    "t_stat": -1.67
+   },
+   "holdout": {
+    "events": 74,
+    "excess_20d_pct": -1.25,
+    "beat_normal_pct": 42.0,
+    "t_stat": -1.27
+   }
+  }
+ },
+ "portfolio_start": "2009-03-12",
+ "portfolio": {
+  "hold": {
+   "whole": {
+    "total_return_pct": 6720.5,
+    "cagr_pct": 26.8,
+    "max_drawdown_pct": 38.5,
+    "sharpe": 1.09,
+    "calmar": 0.7,
+    "trades": 15,
+    "trades_per_year": 0.8,
+    "round_trips": 0,
+    "win_rate_pct": null,
+    "fees_paid": 45.0,
+    "years": 17.8,
+    "from": "2009-03-12",
+    "to": "2026-12-31"
+   },
+   "older": {
+    "total_return_pct": 6176.1,
+    "cagr_pct": 29.9,
+    "max_drawdown_pct": 38.5,
+    "sharpe": 1.28,
+    "calmar": 0.78,
+    "trades": 15,
+    "trades_per_year": 0.9,
+    "round_trips": 0,
+    "win_rate_pct": null,
+    "fees_paid": 45.0,
+    "years": 15.8,
+    "from": "2009-03-12",
+    "to": "2024-12-31"
+   },
+   "holdout": {
+    "total_return_pct": 6.9,
+    "cagr_pct": 3.4,
+    "max_drawdown_pct": 37.4,
+    "sharpe": 0.27,
+    "calmar": 0.09,
+    "trades": 0,
+    "trades_per_year": 0.0,
+    "round_trips": 0,
+    "win_rate_pct": null,
+    "fees_paid": 0,
+    "years": 2.0,
+    "from": "2025-01-02",
+    "to": "2026-12-31"
+   }
+  },
+  "earn_beat": {
+   "whole": {
+    "total_return_pct": -2.6,
+    "cagr_pct": -0.1,
+    "max_drawdown_pct": 19.3,
+    "sharpe": -0.0,
+    "calmar": -0.01,
+    "trades": 1616,
+    "trades_per_year": 90.8,
+    "round_trips": 808,
+    "win_rate_pct": 47.0,
+    "fees_paid": 4848.0,
+    "years": 17.8,
+    "from": "2009-03-12",
+    "to": "2026-12-31"
+   },
+   "older": {
+    "total_return_pct": 0.6,
+    "cagr_pct": 0.0,
+    "max_drawdown_pct": 19.3,
+    "sharpe": 0.03,
+    "calmar": 0.0,
+    "trades": 1414,
+    "trades_per_year": 89.5,
+    "round_trips": 707,
+    "win_rate_pct": 47.0,
+    "fees_paid": 4242.0,
+    "years": 15.8,
+    "from": "2009-03-12",
+    "to": "2024-12-31"
+   },
+   "holdout": {
+    "total_return_pct": -3.2,
+    "cagr_pct": -1.6,
+    "max_drawdown_pct": 6.4,
+    "sharpe": -0.32,
+    "calmar": -0.25,
+    "trades": 202,
+    "trades_per_year": 101.3,
+    "round_trips": 101,
+    "win_rate_pct": 48.0,
+    "fees_paid": 606.0,
+    "years": 2.0,
+    "from": "2025-01-02",
+    "to": "2026-12-31"
+   }
+  },
+  "earn_miss": {
+   "whole": {
+    "total_return_pct": -7.1,
+    "cagr_pct": -0.4,
+    "max_drawdown_pct": 11.6,
+    "sharpe": -0.24,
+    "calmar": -0.04,
+    "trades": 234,
+    "trades_per_year": 13.1,
+    "round_trips": 117,
+    "win_rate_pct": 47.0,
+    "fees_paid": 702.0,
+    "years": 17.8,
+    "from": "2009-03-12",
+    "to": "2026-12-31"
+   },
+   "older": {
+    "total_return_pct": -5.4,
+    "cagr_pct": -0.3,
+    "max_drawdown_pct": 9.5,
+    "sharpe": -0.21,
+    "calmar": -0.04,
+    "trades": 204,
+    "trades_per_year": 12.9,
+    "round_trips": 102,
+    "win_rate_pct": 45.0,
+    "fees_paid": 612.0,
+    "years": 15.8,
+    "from": "2009-03-12",
+    "to": "2024-12-31"
+   },
+   "holdout": {
+    "total_return_pct": -1.8,
+    "cagr_pct": -0.9,
+    "max_drawdown_pct": 4.1,
+    "sharpe": -0.41,
+    "calmar": -0.21,
+    "trades": 30,
+    "trades_per_year": 15.1,
+    "round_trips": 15,
+    "win_rate_pct": 60.0,
+    "fees_paid": 90.0,
+    "years": 2.0,
+    "from": "2025-01-02",
+    "to": "2026-12-31"
+   }
+  },
+  "spike_down": {
+   "whole": {
+    "total_return_pct": 48.8,
+    "cagr_pct": 2.3,
+    "max_drawdown_pct": 23.1,
+    "sharpe": 0.31,
+    "calmar": 0.1,
+    "trades": 1508,
+    "trades_per_year": 84.7,
+    "round_trips": 754,
+    "win_rate_pct": 56.0,
+    "fees_paid": 4524.0,
+    "years": 17.8,
+    "from": "2009-03-12",
+    "to": "2026-12-31"
+   },
+   "older": {
+    "total_return_pct": 33.0,
+    "cagr_pct": 1.8,
+    "max_drawdown_pct": 23.1,
+    "sharpe": 0.26,
+    "calmar": 0.08,
+    "trades": 1331,
+    "trades_per_year": 84.2,
+    "round_trips": 663,
+    "win_rate_pct": 56.0,
+    "fees_paid": 3993.0,
+    "years": 15.8,
+    "from": "2009-03-12",
+    "to": "2024-12-31"
+   },
+   "holdout": {
+    "total_return_pct": 11.7,
+    "cagr_pct": 5.7,
+    "max_drawdown_pct": 6.7,
+    "sharpe": 0.68,
+    "calmar": 0.85,
+    "trades": 177,
+    "trades_per_year": 88.8,
+    "round_trips": 91,
+    "win_rate_pct": 56.0,
+    "fees_paid": 531.0,
+    "years": 2.0,
+    "from": "2025-01-02",
+    "to": "2026-12-31"
+   }
+  },
+  "spike_up": {
+   "whole": {
+    "total_return_pct": 29.4,
+    "cagr_pct": 1.5,
+    "max_drawdown_pct": 18.1,
+    "sharpe": 0.26,
+    "calmar": 0.08,
+    "trades": 1426,
+    "trades_per_year": 80.1,
+    "round_trips": 709,
+    "win_rate_pct": 53.0,
+    "fees_paid": 4278.0,
+    "years": 17.8,
+    "from": "2009-03-12",
+    "to": "2026-12-31"
+   },
+   "older": {
+    "total_return_pct": 27.4,
+    "cagr_pct": 1.5,
+    "max_drawdown_pct": 18.1,
+    "sharpe": 0.28,
+    "calmar": 0.09,
+    "trades": 1251,
+    "trades_per_year": 79.1,
+    "round_trips": 622,
+    "win_rate_pct": 53.0,
+    "fees_paid": 3753.0,
+    "years": 15.8,
+    "from": "2009-03-12",
+    "to": "2024-12-31"
+   },
+   "holdout": {
+    "total_return_pct": 1.6,
+    "cagr_pct": 0.8,
+    "max_drawdown_pct": 6.6,
+    "sharpe": 0.14,
+    "calmar": 0.12,
+    "trades": 175,
+    "trades_per_year": 87.8,
+    "round_trips": 87,
+    "win_rate_pct": 51.0,
+    "fees_paid": 525.0,
+    "years": 2.0,
+    "from": "2025-01-02",
+    "to": "2026-12-31"
+   }
+  },
+  "spike_up_trend": {
+   "whole": {
+    "total_return_pct": 35.5,
+    "cagr_pct": 1.7,
+    "max_drawdown_pct": 17.0,
+    "sharpe": 0.34,
+    "calmar": 0.1,
+    "trades": 1195,
+    "trades_per_year": 67.1,
+    "round_trips": 594,
+    "win_rate_pct": 53.0,
+    "fees_paid": 3585.0,
+    "years": 17.8,
+    "from": "2009-03-12",
+    "to": "2026-12-31"
+   },
+   "older": {
+    "total_return_pct": 32.2,
+    "cagr_pct": 1.8,
+    "max_drawdown_pct": 17.0,
+    "sharpe": 0.35,
+    "calmar": 0.11,
+    "trades": 1061,
+    "trades_per_year": 67.1,
+    "round_trips": 528,
+    "win_rate_pct": 53.0,
+    "fees_paid": 3183.0,
+    "years": 15.8,
+    "from": "2009-03-12",
+    "to": "2024-12-31"
+   },
+   "holdout": {
+    "total_return_pct": 2.5,
+    "cagr_pct": 1.2,
+    "max_drawdown_pct": 4.6,
+    "sharpe": 0.32,
+    "calmar": 0.27,
+    "trades": 134,
+    "trades_per_year": 67.2,
+    "round_trips": 66,
+    "win_rate_pct": 50.0,
+    "fees_paid": 402.0,
+    "years": 2.0,
+    "from": "2025-01-02",
+    "to": "2026-12-31"
+   }
+  }
+ }
+}

@@ -1,4 +1,4 @@
-# Event lab: step 1 of the AI research team idea (2027-01-02 02:12 UTC)
+# Event lab: step 1 of the AI research team idea, 15 big ASX stocks (2027-01-02 02:22 UTC)
 
 Paper research only. 15 big ASX stocks, daily Yahoo prices (dividends included). Volume spike = at least 2x the previous 30-day average. Every event is bought at the next day's open and held 20 trading days. Costs $3 a trade + 0.05% spread on a $10,000 account split 15 ways (a round trip costs about 1%). Holdout = 2025-01-01 to today.
 
