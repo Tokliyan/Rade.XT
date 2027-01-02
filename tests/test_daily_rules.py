@@ -82,7 +82,7 @@ def _run(monkeypatch, weight, cash, positions=None, entry=None, fee_flat=3.0, sy
     monkeypatch.setattr(main, "get_live_ohlcv_stock", lambda *a, **k: df)
     monkeypatch.setattr(main, "get_live_quote_stock", lambda s: {"last": 100.0, "age_min": 1})
     agent = AGENTS_BY_NAME["asx_bluechip_steady"]
-    broker = PaperBroker(starting_balance=cash, fee_pct=0.0, fee_flat=fee_flat, slippage_pct=0.0)
+    broker = PaperBroker(starting_balance=cash, fee_pct=0.0, fee_flat=fee_flat, slippage_pct=0.0, log_path=None)
     broker.positions = dict(positions or {})
     entry = dict(entry or {})
     prices, snap, _ = main.run_weight_symbols(agent, _FixedWeight(weight), list(symbols), broker, entry, False, True)
