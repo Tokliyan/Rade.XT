@@ -3,7 +3,8 @@ name: Reset Paper Balance
 # Manual only. Puts ONE paper agent back to its config.py starting balance
 # (all cash, no positions). Paper only: reset_paper_balance.py refuses when
 # PAPER_TRADING is off. Shares the Trading Bot's queue so it never lands in
-# the middle of a tick on the same agent.
+# the middle of a tick on the same agent. GitHub keeps only ONE waiting run per queue, so
+# start resets one at a time (a second one started while another waits replaces it).
 
 on:
   workflow_dispatch:
