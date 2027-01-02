@@ -74,6 +74,12 @@ def main():
         if not agent.backtestable:
             print(f"[{agent.name}] not backtestable (reads live news, can't replay history) — skipping")
             continue
+        if hasattr(agent.strategy, "target_weight"):
+            # Daily rules need ~200+ days of warm-up, so 14-day windows on 3 months
+            # of data say nothing about them. Their tested range lives in the
+            # Upgrade lab report (research/upgrade_lab/results/lab.md).
+            print(f"[{agent.name}] daily rule — see the Upgrade lab for its tested range; skipping")
+            continue
 
         all_returns = []
         for symbol in agent.symbols:

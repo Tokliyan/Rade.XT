@@ -1,0 +1,37 @@
+name: Reset Paper Balance
+
+# Manual only. Puts ONE paper agent back to its config.py starting balance
+# (all cash, no positions). Paper only: reset_paper_balance.py refuses when
+# PAPER_TRADING is off. Shares the Trading Bot's queue so it never lands in
+# the middle of a tick on the same agent.
+
+on:
+  workflow_dispatch:
+    inputs:
+      agent:
+        description: "Agent to reset"
+        required: true
+        type: choice
+        options: [asx_bluechip_steady, asx_smallcap_growth, crypto_store_of_value, news_sentiment_asx, news_sentiment_crypto]
+
+concurrency:
+  group: trading-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  reset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Reset
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python reset_paper_balance.py --agent ${{ inputs.agent }}

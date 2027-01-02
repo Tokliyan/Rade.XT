@@ -86,9 +86,11 @@ def test_scorecard_behind_market_never_ready():
     assert not row["ready"] and row["status"] == "behind the market after costs"
 
 
-def test_market_check_only_on_crypto_agent():
+def test_market_check_off_since_daily_rules():
+    # 2 Jan 2027: the crypto agent's new daily rule has its own 200-day test and was
+    # tested without the extra BTC check, so no agent uses the market check now.
     on = [n for n, a in AGENTS_BY_NAME.items() if a.market_check]
-    assert on == ["crypto_store_of_value"] and AGENTS_BY_NAME["crypto_store_of_value"].market_check == "crypto_regime"
+    assert on == []
 
 
 def test_crypto_regime_rule(monkeypatch):

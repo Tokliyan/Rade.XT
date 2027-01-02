@@ -84,11 +84,15 @@ def test_refine_does_not_write_when_live(monkeypatch):
     monkeypatch.setattr(go, "run_genetic_search", lambda *a, **k: {"params": NEW, "result": res(6, 5)})
     monkeypatch.setattr(go, "evaluate", lambda agent, data, fam, params: res(4, 3.0) if params == NEW else res(1, 0.5))
     monkeypatch.setattr(nr, "PAPER_TRADING", False)
-    out = nr.refine_agent(Store(), AGENTS_BY_NAME["crypto_store_of_value"], None)
+    # an SMA agent (the crypto agent's rule before 2 Jan 2027), since refine only tunes SMA/RSI
+    import dataclasses
+    from strategy import SmaCrossStrategy
+    sma_agent = dataclasses.replace(AGENTS_BY_NAME["crypto_store_of_value"], strategy=SmaCrossStrategy(10, 30), timeframe="1h")
+    out = nr.refine_agent(Store(), sma_agent, None)
     assert out["applied"] is False and "live" in out["reason"] and not Store.saved
 
     monkeypatch.setattr(nr, "PAPER_TRADING", True)
-    out = nr.refine_agent(Store(), AGENTS_BY_NAME["crypto_store_of_value"], None)
+    out = nr.refine_agent(Store(), sma_agent, None)
     assert out["applied"] is True and Store.saved
 
 

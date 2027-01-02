@@ -106,7 +106,14 @@ RISK_PROFILES = {
 
 def _build_agents() -> List[AgentConfig]:
     # Imported here (not at module top) to avoid a circular import with strategy.py
-    from strategy import SmaCrossStrategy, RsiMeanReversionStrategy, NewsSentimentStrategy
+    from strategy import (NewsSentimentStrategy, HoldStrategy, DonchianBreakoutStrategy,
+                          TrendVolTargetStrategy)
+
+    # 2 Jan 2027, Harsh picked all four Upgrade lab changes (research/upgrade_lab/
+    # results/lab.md): the 3 price agents move to DAILY rules, and the two ASX
+    # price agents get a $10,000 paper balance so a $3 trade costs 0.03%, not 3%.
+    # Before: blue chips SMA 10/30 hourly, small caps RSI 14 hourly, crypto
+    # SMA 10/30 hourly + the BTC market check, all on $100.
 
     return [
         # Steady bucket: large, established ASX blue chips. Trend-following —
@@ -114,9 +121,10 @@ def _build_agents() -> List[AgentConfig]:
         AgentConfig(
             name="asx_bluechip_steady",
             symbols=["CBA.AX", "BHP.AX"],
-            strategy=SmaCrossStrategy(fast_period=10, slow_period=30),
+            strategy=HoldStrategy(),            # lab: nothing active beat just holding these two
             data_source="stock",
-            timeframe="1h",
+            timeframe="1d",
+            starting_balance=10_000.0,
             fee_pct=0.0, fee_flat=ASX_BROKERAGE_FLAT, slippage_pct=0.0005,  # big caps: tight spread
         ),
         # High-growth bucket: small, volatile ASX lithium miners — the
@@ -125,9 +133,10 @@ def _build_agents() -> List[AgentConfig]:
         AgentConfig(
             name="asx_smallcap_growth",
             symbols=["PLS.AX", "LTR.AX"],
-            strategy=RsiMeanReversionStrategy(period=14, oversold=30, overbought=70),
+            strategy=DonchianBreakoutStrategy(entry_days=55, exit_days=20),   # lab: buy a 55-day high, sell a 20-day low
             data_source="stock",
-            timeframe="1h",
+            timeframe="1d",
+            starting_balance=10_000.0,
             risk_per_trade=0.015,
             fee_pct=0.0, fee_flat=ASX_BROKERAGE_FLAT, slippage_pct=0.003,   # small miners: wide spread
         ),
@@ -137,12 +146,13 @@ def _build_agents() -> List[AgentConfig]:
         AgentConfig(
             name="crypto_store_of_value",
             symbols=["BTC/USDT", "PAXG/USDT"],
-            strategy=SmaCrossStrategy(fast_period=10, slow_period=30),
+            strategy=TrendVolTargetStrategy(),  # lab: above the 200-day average (weekly look), smaller bets when wild
             data_source="crypto",
             exchange_id="binance",
-            timeframe="1h",
+            timeframe="1d",
             fee_pct=CRYPTO_FEE_PCT, slippage_pct=0.001,
-            market_check="crypto_regime",   # switched on 23 Dec 2026 (his yes); halved the 2-year replay loss
+            # market_check="crypto_regime" was on from 23 Dec 2026; the new rule has its own
+            # 200-day test per asset and was tested without the extra BTC check, so it's off.
         ),
         # News-sentiment experiment (COSTS MONEY — see README). Price and
         # execution stay on the normal free rails; only the buy/sell

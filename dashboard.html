@@ -257,12 +257,15 @@
   const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   const STRATEGY_LABELS = {
-    asx_bluechip_steady: 'SMA crossover — ASX blue chips',
-    asx_smallcap_growth: 'RSI mean reversion — ASX small caps',
-    crypto_store_of_value: 'SMA crossover — BTC + gold token',
+    asx_bluechip_steady: 'Just hold — ASX blue chips (daily)',
+    asx_smallcap_growth: '55-day breakout — ASX small caps (daily)',
+    crypto_store_of_value: '200-day trend + bet sizing — BTC + gold token (daily)',
     news_sentiment_asx: 'Claude news sentiment — ASX ($)',
     news_sentiment_crypto: 'Claude news sentiment — BTC ($)',
   };
+
+  // config.py starting_balance per agent (the two ASX price agents moved to $10,000 on 2 Jan 2027)
+  const START_BALANCES = { asx_bluechip_steady: 10000, asx_smallcap_growth: 10000 };
 
   const PROFILES = ['conservative', 'balanced', 'aggressive'];
   const PROFILE_LABELS = { conservative: 'Safe', balanced: 'Balanced', aggressive: 'All-in' };
@@ -491,7 +494,7 @@
         agentsEl.innerHTML = '';
         chartRedraws = [];
         for (const s of states) {
-          const startBal = 100; // matches AgentConfig.starting_balance default
+          const startBal = START_BALANCES[s.agent_name] ?? 100; // matches config.py starting_balance
           const positions = typeof s.positions === 'string' ? JSON.parse(s.positions) : (s.positions || {});
           const marketSnapshot = typeof s.market_snapshot === 'string' ? JSON.parse(s.market_snapshot) : (s.market_snapshot || {});
           const agentTrades = (trades || []).filter(t => t.agent_name === s.agent_name).slice().reverse();
@@ -537,7 +540,7 @@
             ${chartSyms.length ? `<div class="chart-box">
               <div class="chart-tabs"></div>
               <canvas class="candles"></canvas>
-              <div class="chart-caption">Hourly candles, last ${marketSnapshot[chartSyms[0]].candles.length} bars. Green = closed up, red = closed down.</div>
+              <div class="chart-caption">${(() => { const c = marketSnapshot[chartSyms[0]].candles; return c.length > 1 && (c[c.length - 1][0] - c[c.length - 2][0]) >= 43200 ? 'Daily' : 'Hourly'; })()} candles, last ${marketSnapshot[chartSyms[0]].candles.length} bars. Green = closed up, red = closed down.</div>
             </div>` : ''}
             <div class="positions">
               ${posRows.length
