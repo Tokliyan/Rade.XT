@@ -52,6 +52,7 @@ RESIZE = 0.10                     # same as live main.py: resize a slice only wh
 CRASHES = {"2008 crash": ("2008-01-01", "2009-03-31"), "2020 Covid drop": ("2020-02-15", "2020-04-30"),
            "2022 bear year": ("2022-01-01", "2022-12-31")}
 SHUFFLES = 20
+FEE_CAP = 0.02                    # like live main.py: skip a buy whose flat fee is over 2% of it (--fee-cap)
 
 
 def costs(sym, mult=1.0):
@@ -136,7 +137,8 @@ RULES = {
 
 # ------------------------------------------------------------------ portfolio simulator
 
-def simulate(data, rule, start, end=None, cost_mult=1.0, brake=False, balance=BALANCE):
+def simulate(data, rule, start, end=None, cost_mult=1.0, brake=False, balance=None):
+    balance = BALANCE if balance is None else balance
     syms = list(data)
     frames = {}
     for s in syms:
@@ -176,7 +178,7 @@ def simulate(data, rule, start, end=None, cost_mult=1.0, brake=False, balance=BA
                 if diff > 0:
                     px = o * (1 + slip)
                     spend = min(diff, cash[s] - fee_flat)
-                    if spend > 0 and (fee_flat == 0 or fee_flat <= 0.02 * spend):
+                    if spend > 0 and (fee_flat == 0 or fee_flat <= FEE_CAP * spend):
                         q = spend / (px * (1 + fee_pct))
                         fee = fee_flat + q * px * fee_pct
                         cash[s] -= q * px + fee
@@ -250,9 +252,10 @@ def full_metrics(eq, tr):
 
 def write_md(res, path):
     f = lab.fmt
-    L = [f"# Trend lab: the seven trend-following tests ({res['generated_utc']} UTC)", "",
+    L = [f"# Trend lab: the seven trend-following tests, ${res['balance']:,.0f} account, fee cap {round(100 * res['fee_cap'])}% ({res['generated_utc']} UTC)", "",
          "Paper research only. Daily Yahoo prices (dividends included). Signals on completed days, fills at the next open. "
-         "Costs: funds $3 a trade + 0.05% spread, crypto 0.1% + 0.1%. $10,000 account, one equal slice per market. "
+         "Costs: funds $3 a trade + 0.05% spread, crypto 0.1% + 0.1%. One equal slice per market; a fund buy is skipped when the $3 fee "
+         "would be more than the fee cap of the buy. "
          f"Holdout = {lab.HOLDOUT_START} to today. Markets: " + ", ".join(f"{k} ({v})" for k, v in MARKETS.items()), ""]
     for bk, b in res["baskets"].items():
         L += [f"## {b['label']}", "", "### A-D: rules, whole period / older / holdout", "",
@@ -297,13 +300,18 @@ def calmar(eq):
 
 
 def main():
+    global BALANCE, FEE_CAP
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
     ap.add_argument("--shuffles", type=int, default=SHUFFLES)
+    ap.add_argument("--balance", type=float, default=10_000.0)
+    ap.add_argument("--fee-cap", type=float, default=0.02)
     args = ap.parse_args()
+    BALANCE, FEE_CAP = args.balance, args.fee_cap
+    suffix = "" if (args.balance == 10_000 and args.fee_cap == 0.02) else f"_{int(args.balance)}_cap{int(round(args.fee_cap * 100))}"
     os.makedirs(args.out, exist_ok=True)
     res = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), "paper_only": True,
-           "markets": MARKETS, "baskets": {}, "errors": []}
+           "markets": MARKETS, "baskets": {}, "errors": [], "balance": args.balance, "fee_cap": args.fee_cap}
     data = {}
     for s in MARKETS:
         try:
@@ -346,10 +354,10 @@ def main():
             rk: {"real_edge": round(real[rk], 2), "fake_edge_median": round(float(np.median(fake[rk])), 2) if fake[rk] else None,
                  "fake_beat_real": int(sum(x >= real[rk] for x in fake[rk]))} for rk in luck_rules}}
         res["baskets"][bk] = b
-    with open(os.path.join(args.out, "trend_lab.json"), "w") as fh:
+    with open(os.path.join(args.out, f"trend_lab{suffix}.json"), "w") as fh:
         json.dump(res, fh, indent=1, default=str)
-    write_md(res, os.path.join(args.out, "trend_lab.md"))
-    print(open(os.path.join(args.out, "trend_lab.md")).read())
+    write_md(res, os.path.join(args.out, f"trend_lab{suffix}.md"))
+    print(open(os.path.join(args.out, f"trend_lab{suffix}.md")).read())
 
 
 if __name__ == "__main__":
