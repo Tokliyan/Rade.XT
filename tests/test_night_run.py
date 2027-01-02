@@ -100,7 +100,7 @@ def test_refine_does_not_write_when_live(monkeypatch):
 
 def test_snapshot_and_report():
     rows = [
-        {"agent_name": "crypto_store_of_value", "cash": "60", "positions": '{"BTC/USDT": 0.001}',
+        {"agent_name": "crypto_store_of_value", "cash": "600", "positions": '{"BTC/USDT": 0.01}',
          "market_snapshot": {"BTC/USDT": {"price": 50000}}, "paused": False,
          "updated_at": (NOW - timedelta(minutes=10)).isoformat()},
         {"agent_name": "asx_bluechip_steady", "cash": 100, "positions": {}, "market_snapshot": {},
@@ -109,7 +109,7 @@ def test_snapshot_and_report():
     trades = [{"agent_name": "crypto_store_of_value"}] * 3
     agents = nr.agent_snapshot(rows, trades, now=NOW)
     btc = next(a for a in agents if a["agent"] == "crypto_store_of_value")
-    assert btc["equity"] == 110.0 and btc["return_pct"] == 10.0 and btc["trades_24h"] == 3
+    assert btc["equity"] == 1100.0 and btc["return_pct"] == 10.0 and btc["trades_24h"] == 3
 
     rep = nr.build_report("success", agents, [{"agent": "x", "applied": True, "candidate_params": NEW}], [])
     assert rep["section"] == "rade" and rep["status"] == "warn"  # paused + stale tick

@@ -61,8 +61,7 @@ def test_configured_agents_use_the_picked_rules():
     assert isinstance(a["asx_bluechip_steady"].strategy, HoldStrategy)
     assert isinstance(a["asx_smallcap_growth"].strategy, DonchianBreakoutStrategy)
     assert isinstance(a["crypto_store_of_value"].strategy, TrendVolTargetStrategy)
-    assert a["asx_bluechip_steady"].starting_balance == 10_000
-    assert a["asx_smallcap_growth"].starting_balance == 10_000
+    assert all(x.starting_balance == 1_000 for x in a.values())
     assert a["crypto_store_of_value"].market_check == ""
 
 

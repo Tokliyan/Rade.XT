@@ -275,8 +275,8 @@
     trend_review: '200-day trend on 12 markets + quant & risk agents ($)',
   };
 
-  // config.py starting_balance per agent (the two ASX price agents moved to $10,000 on 2 Jan 2027)
-  const START_BALANCES = { asx_bluechip_steady: 10000, asx_smallcap_growth: 10000, trend_portfolio: 1000, trend_review: 1000 };
+  // config.py starting_balance per agent: every agent $1,000 from 2 Jan 2027
+  const START_BALANCES = {};
 
   const PROFILES = ['conservative', 'balanced', 'aggressive'];
   const PROFILE_LABELS = { conservative: 'Safe', balanced: 'Balanced', aggressive: 'All-in' };
@@ -505,7 +505,7 @@
         agentsEl.innerHTML = '';
         chartRedraws = [];
         for (const s of states) {
-          const startBal = START_BALANCES[s.agent_name] ?? 100; // matches config.py starting_balance
+          const startBal = START_BALANCES[s.agent_name] ?? 1000; // matches config.py starting_balance
           const positions = typeof s.positions === 'string' ? JSON.parse(s.positions) : (s.positions || {});
           const marketSnapshot = typeof s.market_snapshot === 'string' ? JSON.parse(s.market_snapshot) : (s.market_snapshot || {});
           const agentTrades = (trades || []).filter(t => t.agent_name === s.agent_name).slice().reverse();

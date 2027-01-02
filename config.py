@@ -24,7 +24,7 @@ class AgentConfig:
     data_source: str = "crypto"     # "crypto" (ccxt/Binance) or "stock" (yfinance, free ASX/US data)
     exchange_id: str = "binance"    # only used when data_source == "crypto"
     timeframe: str = "1h"           # candle size; for data_source="stock" this is passed to yfinance as interval
-    starting_balance: float = 100.0  # bigger numbers, same underlying math
+    starting_balance: float = 1_000.0  # every agent $1,000 paper from 2 Jan 2027 (Harsh: "keep everything at 1000")
     risk_per_trade: float = 0.02    # fraction of equity risked per trade
     stop_loss_pct: float = 0.03
     take_profit_pct: float = 0.06
@@ -126,7 +126,6 @@ def _build_agents() -> List[AgentConfig]:
             strategy=HoldStrategy(),            # lab: nothing active beat just holding these two
             data_source="stock",
             timeframe="1d",
-            starting_balance=10_000.0,
             fee_pct=0.0, fee_flat=ASX_BROKERAGE_FLAT, slippage_pct=0.0005,  # big caps: tight spread
         ),
         # High-growth bucket: small, volatile ASX lithium miners — the
@@ -138,7 +137,6 @@ def _build_agents() -> List[AgentConfig]:
             strategy=DonchianBreakoutStrategy(entry_days=55, exit_days=20),   # lab: buy a 55-day high, sell a 20-day low
             data_source="stock",
             timeframe="1d",
-            starting_balance=10_000.0,
             risk_per_trade=0.015,
             fee_pct=0.0, fee_flat=ASX_BROKERAGE_FLAT, slippage_pct=0.003,   # small miners: wide spread
         ),
@@ -204,7 +202,7 @@ def symbol_costs(agent: "AgentConfig", symbol: str):
 
 def _trend_agents() -> List[AgentConfig]:
     from strategy import TrendVolTargetStrategy
-    common = dict(symbols=list(TREND_MARKETS), data_source="mixed", timeframe="1d", starting_balance=1_000.0,
+    common = dict(symbols=list(TREND_MARKETS), data_source="mixed", timeframe="1d",
                   fee_flat=ASX_BROKERAGE_FLAT, fee_pct=0.0, slippage_pct=0.0005)
     return [
         AgentConfig(name="trend_portfolio", strategy=TrendVolTargetStrategy(), **common),
