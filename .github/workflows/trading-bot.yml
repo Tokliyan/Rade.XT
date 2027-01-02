@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        agent: [asx_bluechip_steady, asx_smallcap_growth, crypto_store_of_value]
+        agent: [asx_bluechip_steady, asx_smallcap_growth, crypto_store_of_value, trend_portfolio, trend_review]
       fail-fast: false   # one agent erroring shouldn't cancel the others
     steps:
       - uses: actions/checkout@v4
@@ -42,4 +42,6 @@ jobs:
           EXCHANGE_API_KEY: ${{ secrets.EXCHANGE_API_KEY }}
           EXCHANGE_API_SECRET: ${{ secrets.EXCHANGE_API_SECRET }}
           CONFIRM_LIVE_TRADING: ${{ secrets.CONFIRM_LIVE_TRADING }}
+          # only trend_review uses it (review.py: quant + risk agents before a buy)
+          ANTHROPIC_API_KEY: ${{ matrix.agent == 'trend_review' && secrets.ANTHROPIC_API_KEY || '' }}
         run: python main.py --agent ${{ matrix.agent }}

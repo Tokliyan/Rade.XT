@@ -1,0 +1,45 @@
+name: Morning Roundup
+
+# 8am Sydney roundup for the two trend agents (roundup.py): free, no Claude calls, reads
+# Supabase and Yahoo, commits reports/roundup.json for the dashboard. Never trades.
+# The Heartbeat starts it at 21:00 UTC (8am AEDT); the cron below is a late safety net.
+
+on:
+  schedule:
+    - cron: "5 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: roundup
+  cancel-in-progress: false
+
+jobs:
+  roundup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: Roundup
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python roundup.py
+      - name: Commit
+        run: |
+          git config user.name "rade-xt-roundup"
+          git config user.email "roundup@users.noreply.github.com"
+          git add reports/roundup.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Morning roundup"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1

@@ -45,6 +45,11 @@ jobs:
             echo "$(date -u +%H:%M:%S) starting Trading Bot"
             gh api -X POST "repos/$REPO/actions/workflows/trading-bot.yml/dispatches" -f ref=main \
               || echo "::warning::could not start Trading Bot this time"
+            if [ "$(date -u +%H)" = "21" ] && [ "$(date -u +%M)" -lt 15 ]; then
+              echo "$(date -u +%H:%M:%S) starting Morning Roundup (8am Sydney)"
+              gh api -X POST "repos/$REPO/actions/workflows/roundup.yml/dispatches" -f ref=main \
+                || echo "::warning::could not start Morning Roundup"
+            fi
             now=$(date +%s)
             next=$(( (now / 1800 + 1) * 1800 ))
             if [ "$next" -ge "$end" ]; then break; fi

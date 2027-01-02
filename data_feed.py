@@ -232,6 +232,38 @@ def get_live_quote_stock(ticker: str, now=None) -> dict:
     return {"last": float(bars["Close"].iloc[-1]), "age_min": round(age_min, 1), "source": "yahoo"}
 
 
+US_OPEN_MINUTES = (9 * 60 + 30, 16 * 60)   # 9:30-16:00 New York time, Mon-Fri
+
+
+def us_session_open(now=None) -> bool:
+    """True during normal US stock market hours (New York time, weekdays)."""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    now = (now or datetime.now(ZoneInfo("UTC"))).astimezone(ZoneInfo("America/New_York"))
+    minutes = now.hour * 60 + now.minute
+    return now.weekday() < 5 and US_OPEN_MINUTES[0] <= minutes < US_OPEN_MINUTES[1]
+
+
+def get_live_quote_us(ticker: str, now=None) -> dict:
+    """Latest US fund/stock price from Yahoo's 1-minute bars. Raises when the US market
+    is closed or the last bar is stale, so no paper fill uses an old price."""
+    import yfinance as yf
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc)
+    if not us_session_open(now):
+        raise ValueError("US market is closed")
+    bars = yf.Ticker(ticker).history(period="1d", interval="1m")
+    if bars.empty:
+        raise ValueError(f"no 1-minute bars for {ticker} today")
+    last_ts = pd.Timestamp(bars.index[-1])
+    if last_ts.tzinfo is None:
+        last_ts = last_ts.tz_localize("UTC")
+    age_min = (pd.Timestamp(now) - last_ts).total_seconds() / 60
+    if age_min > ASX_MAX_QUOTE_AGE_MIN:
+        raise ValueError(f"{ticker}: last trade {age_min:.0f} min ago (holiday or halt?)")
+    return {"last": float(bars["Close"].iloc[-1]), "age_min": round(age_min, 1), "source": "yahoo"}
+
+
 def crypto_regime(exchange_id: str = "binance", now=None) -> dict:
     """
     The crypto market check: risk-on when BTC's last COMPLETED daily close is

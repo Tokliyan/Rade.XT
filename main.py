@@ -22,8 +22,9 @@ import json
 import sys
 from datetime import datetime, timezone
 
-from config import AGENTS_BY_NAME, PAPER_TRADING, LIVE_SANDBOX, MAX_LIVE_ORDER_USD, API_KEY, API_SECRET, RISK_PROFILES
-from data_feed import get_live_ohlcv, get_live_ohlcv_stock, candles_for_chart, get_live_quote_crypto, get_live_quote_stock, crypto_regime
+from config import AGENTS_BY_NAME, PAPER_TRADING, LIVE_SANDBOX, MAX_LIVE_ORDER_USD, API_KEY, API_SECRET, RISK_PROFILES, symbol_costs
+from data_feed import (get_live_ohlcv, get_live_ohlcv_stock, candles_for_chart, get_live_quote_crypto,
+                       get_live_quote_stock, get_live_quote_us, crypto_regime)
 from risk_manager import RiskManager
 from broker import PaperBroker, build_live_broker
 from state_store import SupabaseStateStore
@@ -273,23 +274,47 @@ def run_agent(agent_name: str) -> int:
 
 
 SLEEVES_KEY = "_sleeve_cash"      # kept inside entry_prices (JSON), so no table change is needed
+REVIEW_KEY = "_review"            # trend_review: today's review verdict per symbol (one set of Claude calls a day)
 MIN_TRADE_SHARE = 0.10            # resize only when the slice is at least 10% off its target
-MAX_FEE_SHARE = 0.02              # never place a trade whose flat fee is over 2% of it
 
 
 def _daily_candles(agent, symbol, days):
-    if agent.data_source == "stock":
+    if agent.data_source in ("stock", "mixed"):
         period = "2y" if days > 250 else ("1y" if days > 120 else "6mo")
         return get_live_ohlcv_stock(symbol, interval="1d", period=period)
     return get_live_ohlcv(agent.exchange_id, symbol, "1d", limit=days)
 
 
+def _live_price(agent, symbol, fallback):
+    """(price, quote, tradable, note). Paper fills only at a live price inside the market's hours."""
+    if agent.data_source == "mixed" and symbol.endswith("-USD"):
+        kind = "crypto"
+        pair = symbol.replace("-USD", "/USDT")
+    elif agent.data_source == "mixed" and not symbol.endswith(".AX"):
+        kind, pair = "us", symbol
+    elif agent.data_source in ("stock", "mixed"):
+        kind, pair = "asx", symbol
+    else:
+        kind, pair = "crypto", symbol
+    try:
+        if kind == "crypto":
+            q = get_live_quote_crypto(agent.exchange_id, pair)
+            return q["last"], q, True, f"live bid/ask {q['bid']:.4f}/{q['ask']:.4f}"
+        q = get_live_quote_us(pair) if kind == "us" else get_live_quote_stock(pair)
+        return q["last"], None, True, f"live price {q['last']:.4f} ({q['age_min']} min old)"
+    except Exception as e:
+        if kind == "crypto":
+            return fallback, None, True, f"live ticker unavailable ({e}); using last candle + slippage"
+        return fallback, None, False, f"no paper fills this tick: {e}"
+
+
 def run_weight_symbols(agent, strategy, symbols, broker, entry_prices, paused, buys_allowed):
     """
     Daily target-weight agents (strategy.target_weight): each symbol gets its own
-    slice of the agent's money (like the Upgrade lab), and the slice holds
+    slice of the agent's money (like the Upgrade and Trend labs), and the slice holds
     weight x its value in that symbol. The weight comes from completed daily
     candles only. No 3%/6% stop or target: the rule itself says when to get out.
+    trend_review also asks review.py before any buy, which may block or halve it.
     Paper only. Returns (last_prices, market_snapshot, market_note).
     """
     last_prices, snapshot, frames, quotes, tradable = {}, {}, {}, {}, {}
@@ -300,28 +325,17 @@ def run_weight_symbols(agent, strategy, symbols, broker, entry_prices, paused, b
         except Exception as e:
             print(f"[{agent.name}/{symbol}] daily data fetch failed: {e}", file=sys.stderr)
             continue
-        price, quote, ok = float(df["close"].iloc[-1]), None, True
-        try:
-            if agent.data_source == "stock":
-                q = get_live_quote_stock(symbol)
-                price = q["last"]
-                print(f"[{agent.name}/{symbol}] live price {price:.4f} ({q['age_min']} min old)")
-            else:
-                quote = get_live_quote_crypto(agent.exchange_id, symbol)
-                price = quote["last"]
-                print(f"[{agent.name}/{symbol}] live bid/ask {quote['bid']:.4f}/{quote['ask']:.4f}")
-        except Exception as e:
-            if agent.data_source == "stock":
-                ok = False
-                print(f"[{agent.name}/{symbol}] no paper fills this tick: {e}")
-            else:
-                print(f"[{agent.name}/{symbol}] live ticker unavailable ({e}); using last candle + slippage")
+        price, quote, ok, note = _live_price(agent, symbol, float(df["close"].iloc[-1]))
+        print(f"[{agent.name}/{symbol}] {note}")
         frames[symbol], quotes[symbol], tradable[symbol], last_prices[symbol] = df, quote, ok, price
         first = float(df["close"].iloc[-30]) if len(df) >= 30 else float(df["close"].iloc[0])
         snapshot[symbol] = {"price": round(price, 6), "change_pct": round((price / first - 1) * 100, 2) if first else 0.0,
                             "candles": candles_for_chart(df, 48)}
-        if agent.data_source == "stock":
-            market_note = "ASX trades ~10am-4pm AEST weekdays — outside those hours this is just the last traded price."
+    if agent.data_source == "stock":
+        market_note = "ASX trades ~10am-4pm AEST weekdays — outside those hours this is just the last traded price."
+    elif agent.data_source == "mixed":
+        market_note = ("Each market fills only in its own hours (ASX, US, crypto 24/7). Prices are in each "
+                       "market's own currency.")
 
     # Each symbol's slice of cash. Re-split evenly when they don't add up to the
     # agent's cash (first run on these rules, a balance reset, a profile change).
@@ -329,16 +343,34 @@ def run_weight_symbols(agent, strategy, symbols, broker, entry_prices, paused, b
     if set(sleeves) != set(symbols) or abs(sum(sleeves.values()) - broker.cash) > max(1.0, 0.01 * max(broker.cash, 1.0)):
         sleeves = {s: broker.cash / len(symbols) for s in symbols}
         print(f"[{agent.name}] cash split into slices: {', '.join(f'{s} ${v:,.2f}' for s, v in sleeves.items())}")
+    reviews = entry_prices.get(REVIEW_KEY) if isinstance(entry_prices.get(REVIEW_KEY), dict) else {}
+    today = datetime.now(timezone.utc).date().isoformat()
+    fee_cap = getattr(agent, "max_fee_share", 0.02)
 
     for symbol in symbols:
         if symbol not in frames:
             continue
         w = strategy.target_weight(frames[symbol])
         price, held = last_prices[symbol], broker.positions.get(symbol, 0.0)
+        fee_flat, fee_pct, slip = symbol_costs(agent, symbol)
         sleeve_value = sleeves[symbol] + held * price
-        target_value, current_value = w * sleeve_value, held * price
+        current_value = held * price
+        rule_w = w
+        wanted = min(w * sleeve_value - current_value, sleeves[symbol] - fee_flat)
+        fee_ok = not (fee_flat and fee_flat > fee_cap * max(wanted, 0.0))
+        if getattr(agent, "review", False) and wanted > 0 and fee_ok and tradable[symbol] and not paused:
+            from review import review_buy
+            r = reviews.get(symbol)
+            if not r or r.get("day") != today or r.get("rule_weight") != rule_w:
+                r = review_buy(agent.name, symbol, frames[symbol], rule_w)
+                r.update({"day": today, "rule_weight": rule_w})
+                reviews[symbol] = r
+            w = rule_w * float(r.get("factor", 1.0))
+            print(f"[{agent.name}/{symbol}] review: x{r.get('factor')} ({r.get('summary', '')})")
+        target_value = w * sleeve_value
         diff = target_value - current_value
-        print(f"[{agent.name}/{symbol}] target weight {w:.2f} (holding ${current_value:,.2f} of a ${sleeve_value:,.2f} slice)")
+        print(f"[{agent.name}/{symbol}] target weight {w:.2f}{'' if w == rule_w else f' (rule {rule_w:.2f})'} "
+              f"(holding ${current_value:,.2f} of a ${sleeve_value:,.2f} slice)")
         if not tradable[symbol] or paused:
             if paused:
                 print(f"[{agent.name}/{symbol}] paused (circuit breaker tripped today) — skipping")
@@ -347,16 +379,17 @@ def run_weight_symbols(agent, strategy, symbols, broker, entry_prices, paused, b
         buying_in = w > 0 and held == 0
         if not (selling_out or buying_in or abs(diff) >= MIN_TRADE_SHARE * sleeve_value):
             continue
+        broker.fee_flat, broker.fee_pct, broker.slippage_pct = fee_flat, fee_pct, slip
         if diff > 0:
             if not buys_allowed:
                 print(f"[{agent.name}/{symbol}] buy skipped: market check says no new buys")
                 continue
-            spend = min(diff, sleeves[symbol] - agent.fee_flat)
-            if spend <= 0 or (agent.fee_flat and agent.fee_flat > MAX_FEE_SHARE * spend):
-                print(f"[{agent.name}/{symbol}] buy skipped: ${spend:,.2f} is too small for the ${agent.fee_flat:.2f} fee")
+            spend = min(diff, sleeves[symbol] - fee_flat)
+            if spend <= 0 or (fee_flat and fee_flat > fee_cap * spend):
+                print(f"[{agent.name}/{symbol}] buy skipped: ${max(spend, 0):,.2f} is too small for the ${fee_flat:.2f} fee "
+                      f"(over {fee_cap:.0%} of the trade)")
                 continue
-            est_fill = price * (1 + agent.slippage_pct)
-            qty = spend / (est_fill * (1 + agent.fee_pct))
+            qty = spend / (price * (1 + slip) * (1 + fee_pct))
             cash_before = broker.cash
             fill = broker.execute(frames[symbol].index[-1], symbol, "BUY", qty, price, quotes[symbol])
             if fill:
@@ -365,7 +398,7 @@ def run_weight_symbols(agent, strategy, symbols, broker, entry_prices, paused, b
                 print(f"[{agent.name}/{symbol}] BUY {fill['qty']:.6f} @ {fill['price']:.4f} (fee ${fill['fee']:.2f})")
         else:
             qty = held if w == 0 else min(held, -diff / price)
-            if agent.fee_flat and w > 0 and agent.fee_flat > MAX_FEE_SHARE * qty * price:
+            if fee_flat and w > 0 and fee_flat > fee_cap * qty * price:
                 continue
             cash_before = broker.cash
             fill = broker.execute(frames[symbol].index[-1], symbol, "SELL", qty, price, quotes[symbol])
@@ -374,10 +407,12 @@ def run_weight_symbols(agent, strategy, symbols, broker, entry_prices, paused, b
                 if broker.positions.get(symbol, 0.0) <= 1e-12:
                     entry_prices.pop(symbol, None)
                 print(f"[{agent.name}/{symbol}] SELL {fill['qty']:.6f} @ {fill['price']:.4f} (fee ${fill['fee']:.2f})")
+    broker.fee_flat, broker.fee_pct, broker.slippage_pct = agent.fee_flat, agent.fee_pct, agent.slippage_pct
 
     entry_prices[SLEEVES_KEY] = {s: round(v, 6) for s, v in sleeves.items()}
+    if reviews:
+        entry_prices[REVIEW_KEY] = reviews
     return last_prices, snapshot, market_note
-
 
 
 if __name__ == "__main__":

@@ -223,6 +223,15 @@
   </table>
   <div style="height:36px"></div>
 
+  <h2>Trend agents: morning roundup</h2>
+  <div class="section-meta" id="roundup-meta">Paper only · loading…</div>
+  <div id="roundup-summary" class="night-line" style="display:none"></div>
+  <table>
+    <thead><tr><th>Market</th><th>vs 200-day average</th><th>Last 20 days</th><th>Rule wants</th><th>trend_portfolio holds</th><th>trend_review holds</th><th>Quant &amp; risk agents</th></tr></thead>
+    <tbody id="roundup-body"><tr><td colspan="7" class="empty-state">Loading roundup…</td></tr></tbody>
+  </table>
+  <div style="height:36px"></div>
+
   <h2>Upgrade lab</h2>
   <div class="section-meta" id="lab-meta">Paper research · loading…</div>
   <table>
@@ -262,10 +271,12 @@
     crypto_store_of_value: '200-day trend + bet sizing — BTC + gold token (daily)',
     news_sentiment_asx: 'Claude news sentiment — ASX ($)',
     news_sentiment_crypto: 'Claude news sentiment — BTC ($)',
+    trend_portfolio: '200-day trend on 12 markets (daily)',
+    trend_review: '200-day trend on 12 markets + quant & risk agents ($)',
   };
 
   // config.py starting_balance per agent (the two ASX price agents moved to $10,000 on 2 Jan 2027)
-  const START_BALANCES = { asx_bluechip_steady: 10000, asx_smallcap_growth: 10000 };
+  const START_BALANCES = { asx_bluechip_steady: 10000, asx_smallcap_growth: 10000, trend_portfolio: 1000, trend_review: 1000 };
 
   const PROFILES = ['conservative', 'balanced', 'aggressive'];
   const PROFILE_LABELS = { conservative: 'Safe', balanced: 'Balanced', aggressive: 'All-in' };
@@ -761,10 +772,34 @@
     }
   }
 
+  async function loadRoundup() {
+    const body = document.getElementById('roundup-body'), meta = document.getElementById('roundup-meta');
+    const sum = document.getElementById('roundup-summary');
+    try {
+      const d = await getJson('reports/roundup.json');
+      meta.textContent = `Paper only · ${d.sydney} Sydney · updated ${d.generated_utc} UTC`;
+      sum.style.display = ''; sum.textContent = d.summary || '';
+      body.innerHTML = (d.markets || []).map(m => `
+        <tr>
+          <td class="agent-col">${esc(m.symbol)}</td>
+          <td class="${cls(m.vs_200_day_pct)}">${pct(m.vs_200_day_pct)}</td>
+          <td class="${cls(m.change_20_days_pct)}">${pct(m.change_20_days_pct)}</td>
+          <td>${m.rule_weight == null ? '—' : Math.round(m.rule_weight * 100) + '%'}</td>
+          <td>${fmtUsd(m.trend_portfolio_value || 0)}</td>
+          <td>${fmtUsd(m.trend_review_value || 0)}</td>
+          <td class="agent-col">${m.review ? esc(m.review.summary || '') : '—'}</td>
+        </tr>`).join('') || '<tr><td colspan="7" class="empty-state">No roundup yet.</td></tr>';
+    } catch (e) {
+      body.innerHTML = '<tr><td colspan="7" class="empty-state">No roundup yet. It runs at 8am Sydney.</td></tr>';
+      console.warn('roundup skipped:', e.message || e);
+    }
+  }
+
   loadReportCards();
   loadContest();
   loadLab();
-  setInterval(() => { loadReportCards(); loadContest(); loadLab(); }, 600000); // these change once a day
+  loadRoundup();
+  setInterval(() => { loadReportCards(); loadContest(); loadLab(); loadRoundup(); }, 600000); // these change once a day
 
   load();
   setInterval(load, 60000); // auto-refresh every minute while the tab is open

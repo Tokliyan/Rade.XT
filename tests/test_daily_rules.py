@@ -106,7 +106,7 @@ def test_weight_mode_sells_out_at_zero(monkeypatch):
     broker, entry = _run(monkeypatch, 1.0, 10_000.0)
     broker2, entry2 = _run(monkeypatch, 0.0, broker.cash, broker.positions, entry)
     assert all(q == 0 for q in broker2.positions.values())
-    assert 9_980 < broker2.cash < 10_000 - 4 * 3 + 1e-6    # 2 buys + 2 sells at $3, plus spread
+    assert 9_970 < broker2.cash < 10_000 - 4 * 3 + 1e-6    # 2 buys + 2 sells at $3, plus the agent's 0.05% spread
 
 
 def test_weight_mode_skips_trades_too_small_for_the_fee(monkeypatch):

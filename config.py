@@ -33,6 +33,8 @@ class AgentConfig:
     slippage_pct: float = 0.0005    # price moving against each fill when there's no live bid/ask
     market_check: str = ""          # "crypto_regime": no new buys unless BTC is above its 200-day average and up over 30 days
     max_daily_loss_pct: float = 0.08  # circuit breaker: auto-pause for the day past this
+    review: bool = False            # trend_review only: quant + risk agents may block or halve a buy (review.py)
+    max_fee_share: float = 0.02     # daily-rule agents skip a trade whose flat fee is over this share of it
     backtestable: bool = True  # False for strategies that can't meaningfully replay
                                  # historical data (e.g. anything reading LIVE news —
                                  # there's no way to "see" what a headline said months
@@ -182,5 +184,35 @@ def _build_agents() -> List[AgentConfig]:
     ]
 
 
-AGENTS: List[AgentConfig] = _build_agents()
+# 12-market trend portfolio (2 Jan 2027, Harsh: "build both" at $1,000 each). The Trend lab
+# winner: each market held only while above its 200-day average (weekly look), bets shrunk
+# when it swings over 40% a year (research/upgrade_lab/results/trend_lab.md). "mixed" = daily
+# Yahoo candles for all 12; fills at the live price in each market's own hours (ASX, US, or
+# 24/7 crypto via Binance), $3 a trade for funds, 0.1% for crypto. Prices in each market's
+# own currency (USD funds and crypto, AUD for STW), not converted.
+TREND_MARKETS = ["STW.AX", "SPY", "QQQ", "EEM", "VGK", "GLD", "SLV", "USO", "TLT", "IEF", "BTC-USD", "ETH-USD"]
+
+
+def symbol_costs(agent: "AgentConfig", symbol: str):
+    """(fee_flat, fee_pct, slippage_pct) for one symbol; mixed agents price crypto and funds differently."""
+    if agent.data_source == "mixed":
+        if symbol.endswith("-USD"):
+            return 0.0, CRYPTO_FEE_PCT, 0.001
+        return ASX_BROKERAGE_FLAT, 0.0, 0.0005
+    return agent.fee_flat, agent.fee_pct, agent.slippage_pct
+
+
+def _trend_agents() -> List[AgentConfig]:
+    from strategy import TrendVolTargetStrategy
+    common = dict(symbols=list(TREND_MARKETS), data_source="mixed", timeframe="1d", starting_balance=1_000.0,
+                  fee_flat=ASX_BROKERAGE_FLAT, fee_pct=0.0, slippage_pct=0.0005)
+    return [
+        AgentConfig(name="trend_portfolio", strategy=TrendVolTargetStrategy(), **common),
+        # Same rule; before any buy a quant agent (numbers only) and a separate risk agent
+        # (bear case, never sees the quant's answer) may block or halve it. Costs Claude calls.
+        AgentConfig(name="trend_review", strategy=TrendVolTargetStrategy(), review=True, **common),
+    ]
+
+
+AGENTS: List[AgentConfig] = _build_agents() + _trend_agents()
 AGENTS_BY_NAME = {a.name: a for a in AGENTS}

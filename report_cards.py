@@ -35,7 +35,11 @@ BENCHMARKS = {
     "news_sentiment_asx": "^AXJO",
     "crypto_store_of_value": "BTC-USD",
     "news_sentiment_crypto": "BTC-USD",
+    # the two trend agents: holding all 12 of their markets in equal parts
+    "trend_portfolio": "12 markets held",
+    "trend_review": "12 markets held",
 }
+EQUAL_WEIGHT_BENCH = "12 markets held"
 
 
 def yahoo_symbol(symbol: str) -> str:
@@ -47,7 +51,8 @@ def yahoo_symbol(symbol: str) -> str:
 
 
 def is_crypto(agent_cfg) -> bool:
-    return any("/" in s for s in agent_cfg.symbols)
+    """Seven-day calendar: any crypto symbol (BTC/USDT, or Yahoo's BTC-USD in a mixed agent)."""
+    return any("/" in s or s.endswith("-USD") for s in agent_cfg.symbols)
 
 
 def _ts(value):
@@ -235,9 +240,14 @@ def build_cards(store, agents_by_name, now=None, out_dir=OUT_DIR):
                 start_day, start_cash = window_start, None   # clipped: start from that day's value
             syms = {yahoo_symbol(s) for _, (_, h) in book.items() for s in h} | {yahoo_symbol(s) for s in cfg.symbols}
             bench_sym = BENCHMARKS.get(name)
-            closes = _download_closes(syms | ({bench_sym} if bench_sym else set()),
-                                      pd.Timestamp(start_day) - pd.Timedelta(days=10),
+            download = syms | ({bench_sym} if bench_sym and bench_sym != EQUAL_WEIGHT_BENCH else set())
+            closes = _download_closes(download, pd.Timestamp(start_day) - pd.Timedelta(days=10),
                                       pd.Timestamp(end_day) + pd.Timedelta(days=1))
+            if bench_sym == EQUAL_WEIGHT_BENCH and closes is not None and len(closes):
+                cols = [yahoo_symbol(s) for s in cfg.symbols if yahoo_symbol(s) in closes]
+                if cols:
+                    daily = closes[cols].ffill().pct_change().mean(axis=1).fillna(0.0)
+                    closes[EQUAL_WEIGHT_BENCH] = (1 + daily).cumprod()
             equity = equity_series(book, start_day, closes, end_day, cfg.starting_balance, is_crypto(cfg), start_cash)
             if equity.attrs.get("missing_prices"):
                 note = "no prices for " + ", ".join(equity.attrs["missing_prices"])
