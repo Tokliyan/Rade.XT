@@ -1,0 +1,141 @@
+{
+ "generated_utc": "2027-01-02 03:15",
+ "sydney": "Sat 02 Jan, 02:15 PM",
+ "paper_only": true,
+ "summary": "1 of 12 markets are in an uptrend the rule would hold (STW.AX). trend_portfolio: $1,000.00. trend_review: $1,000.00.",
+ "agents": {
+  "trend_portfolio": {
+   "equity": 1000.0,
+   "cash": 1000.0,
+   "start": 1000.0
+  },
+  "trend_review": {
+   "equity": 1000.0,
+   "cash": 1000.0,
+   "start": 1000.0
+  }
+ },
+ "markets": [
+  {
+   "symbol": "STW.AX",
+   "price": 80.04,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": 2.9,
+   "change_20_days_pct": 0.0,
+   "rule_weight": 1.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "SPY",
+   "price": 723.41,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -1.5,
+   "change_20_days_pct": -1.8,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "QQQ",
+   "price": 662.52,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -3.7,
+   "change_20_days_pct": -0.4,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "EEM",
+   "price": 56.42,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -9.9,
+   "change_20_days_pct": -4.6,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "VGK",
+   "price": 83.82,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -3.7,
+   "change_20_days_pct": -3.1,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "GLD",
+   "price": 326.88,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -15.7,
+   "change_20_days_pct": -2.5,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "SLV",
+   "price": 38.03,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -32.3,
+   "change_20_days_pct": -5.5,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "USO",
+   "price": 136.25,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": 0.7,
+   "change_20_days_pct": -6.3,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "TLT",
+   "price": 77.79,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -4.3,
+   "change_20_days_pct": -2.1,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "IEF",
+   "price": 89.62,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -1.6,
+   "change_20_days_pct": -0.5,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "BTC-USD",
+   "price": 49323.1875,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -27.5,
+   "change_20_days_pct": 5.1,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  },
+  {
+   "symbol": "ETH-USD",
+   "price": 1597.6094,
+   "as_of": "2026-12-31",
+   "vs_200_day_pct": -21.4,
+   "change_20_days_pct": 10.3,
+   "rule_weight": 0.0,
+   "trend_portfolio_value": 0.0,
+   "trend_review_value": 0.0
+  }
+ ],
+ "errors": []
+}
