@@ -1,0 +1,1632 @@
+{
+ "generated_utc": "2027-01-02 03:10",
+ "paper_only": true,
+ "markets": {
+  "STW.AX": "ASX 200 fund",
+  "SPY": "S&P 500 fund",
+  "QQQ": "Nasdaq 100 fund",
+  "EEM": "Emerging markets fund",
+  "VGK": "Europe fund",
+  "GLD": "Gold fund",
+  "SLV": "Silver fund",
+  "USO": "Oil fund",
+  "TLT": "Long US bonds fund",
+  "IEF": "Mid US bonds fund",
+  "BTC-USD": "Bitcoin",
+  "ETH-USD": "Ether"
+ },
+ "baskets": {
+  "core10": {
+   "label": "Core 10 funds (from 2008)",
+   "symbols": [
+    "STW.AX",
+    "SPY",
+    "QQQ",
+    "EEM",
+    "VGK",
+    "GLD",
+    "SLV",
+    "USO",
+    "TLT",
+    "IEF"
+   ],
+   "rules": {
+    "hold": {
+     "label": "Just hold",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "trend200": {
+     "label": "200-day trend, weekly look",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "trend200_vol40": {
+     "label": "Today's crypto rule (200-day + bets shrink over 40% swings)",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "blend": {
+     "label": "B: blend of 100/150/200/250-day",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "trend200_vol20": {
+     "label": "D: 200-day + sizing on everything (20%)",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "blend_vol20": {
+     "label": "B+D: blend + sizing",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "blend_vol20_brake": {
+     "label": "B+C+D: blend + sizing + account loss brake",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "chandelier": {
+     "label": "C: 200-day entry, trailing-stop exit",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "blend_vol20_veto": {
+     "label": "Review layer stand-in: B+D + turmoil veto",
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    }
+   },
+   "crashes": {
+    "hold": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "trend200": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "trend200_vol40": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "blend": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "trend200_vol20": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "blend_vol20": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "blend_vol20_brake": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "chandelier": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "blend_vol20_veto": {
+     "windows": {
+      "2008 crash": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2020 Covid drop": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      },
+      "2022 bear year": {
+       "return_pct": 0.0,
+       "worst_drop_pct": 0.0
+      }
+     },
+     "rolling_year": {
+      "periods": 216,
+      "median_pct": 0.0,
+      "worst_pct": 0.0,
+      "lost_10pct_or_more_share": 0.0
+     }
+    }
+   },
+   "double_costs": {
+    "trend200": {
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "blend_vol20": {
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    },
+    "blend_vol20_brake": {
+     "whole": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 19.0,
+      "from": "2008-01-02",
+      "to": "2026-12-31"
+     },
+     "older": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 17.0,
+      "from": "2008-01-02",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": 0.0,
+      "cagr_pct": 0.0,
+      "max_drawdown_pct": 0.0,
+      "sharpe": 0.0,
+      "calmar": null,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-02",
+      "to": "2026-12-31"
+     }
+    }
+   },
+   "luck": {
+    "shuffles": 0,
+    "rules": {
+     "trend200": {
+      "real_edge": 0.0,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     },
+     "trend200_vol40": {
+      "real_edge": 0.0,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     },
+     "blend_vol20": {
+      "real_edge": 0.0,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     },
+     "blend_vol20_brake": {
+      "real_edge": 0.0,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     }
+    }
+   }
+  },
+  "all12": {
+   "label": "All 12 incl. Bitcoin and Ether (from 2018)",
+   "symbols": [
+    "STW.AX",
+    "SPY",
+    "QQQ",
+    "EEM",
+    "VGK",
+    "GLD",
+    "SLV",
+    "USO",
+    "TLT",
+    "IEF",
+    "BTC-USD",
+    "ETH-USD"
+   ],
+   "rules": {
+    "hold": {
+     "label": "Just hold",
+     "whole": {
+      "total_return_pct": 83.7,
+      "cagr_pct": 7.6,
+      "max_drawdown_pct": 55.8,
+      "sharpe": 0.39,
+      "calmar": 0.14,
+      "trades": 2,
+      "trades_per_year": 0.2,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0.17,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 190.0,
+      "cagr_pct": 18.3,
+      "max_drawdown_pct": 55.8,
+      "sharpe": 0.68,
+      "calmar": 0.33,
+      "trades": 2,
+      "trades_per_year": 0.3,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0.17,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -37.0,
+      "cagr_pct": -20.6,
+      "max_drawdown_pct": 53.0,
+      "sharpe": -0.48,
+      "calmar": -0.39,
+      "trades": 0,
+      "trades_per_year": 0.0,
+      "round_trips": 0,
+      "win_rate_pct": null,
+      "fees_paid": 0,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "trend200": {
+     "label": "200-day trend, weekly look",
+     "whole": {
+      "total_return_pct": 164.5,
+      "cagr_pct": 12.4,
+      "max_drawdown_pct": 35.9,
+      "sharpe": 0.57,
+      "calmar": 0.34,
+      "trades": 44,
+      "trades_per_year": 5.3,
+      "round_trips": 22,
+      "win_rate_pct": 55.0,
+      "fees_paid": 28.07,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 215.3,
+      "cagr_pct": 19.9,
+      "max_drawdown_pct": 35.9,
+      "sharpe": 0.79,
+      "calmar": 0.55,
+      "trades": 34,
+      "trades_per_year": 5.4,
+      "round_trips": 16,
+      "win_rate_pct": 56.0,
+      "fees_paid": 17.65,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -16.6,
+      "cagr_pct": -8.7,
+      "max_drawdown_pct": 35.4,
+      "sharpe": -0.28,
+      "calmar": -0.25,
+      "trades": 10,
+      "trades_per_year": 5.0,
+      "round_trips": 6,
+      "win_rate_pct": 50.0,
+      "fees_paid": 10.43,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "trend200_vol40": {
+     "label": "Today's crypto rule (200-day + bets shrink over 40% swings)",
+     "whole": {
+      "total_return_pct": 97.9,
+      "cagr_pct": 8.5,
+      "max_drawdown_pct": 24.3,
+      "sharpe": 0.65,
+      "calmar": 0.35,
+      "trades": 153,
+      "trades_per_year": 18.4,
+      "round_trips": 22,
+      "win_rate_pct": 32.0,
+      "fees_paid": 23.18,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 115.7,
+      "cagr_pct": 12.9,
+      "max_drawdown_pct": 19.8,
+      "sharpe": 0.95,
+      "calmar": 0.65,
+      "trades": 128,
+      "trades_per_year": 20.2,
+      "round_trips": 16,
+      "win_rate_pct": 38.0,
+      "fees_paid": 15.69,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -8.6,
+      "cagr_pct": -4.4,
+      "max_drawdown_pct": 24.3,
+      "sharpe": -0.23,
+      "calmar": -0.18,
+      "trades": 25,
+      "trades_per_year": 12.5,
+      "round_trips": 6,
+      "win_rate_pct": 17.0,
+      "fees_paid": 7.49,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "blend": {
+     "label": "B: blend of 100/150/200/250-day",
+     "whole": {
+      "total_return_pct": 181.1,
+      "cagr_pct": 13.2,
+      "max_drawdown_pct": 37.5,
+      "sharpe": 0.61,
+      "calmar": 0.35,
+      "trades": 132,
+      "trades_per_year": 15.8,
+      "round_trips": 26,
+      "win_rate_pct": 31.0,
+      "fees_paid": 35.5,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 230.3,
+      "cagr_pct": 20.8,
+      "max_drawdown_pct": 37.5,
+      "sharpe": 0.83,
+      "calmar": 0.55,
+      "trades": 97,
+      "trades_per_year": 15.3,
+      "round_trips": 18,
+      "win_rate_pct": 33.0,
+      "fees_paid": 21.45,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -15.4,
+      "cagr_pct": -8.0,
+      "max_drawdown_pct": 31.4,
+      "sharpe": -0.29,
+      "calmar": -0.26,
+      "trades": 35,
+      "trades_per_year": 17.5,
+      "round_trips": 8,
+      "win_rate_pct": 25.0,
+      "fees_paid": 14.06,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "trend200_vol20": {
+     "label": "D: 200-day + sizing on everything (20%)",
+     "whole": {
+      "total_return_pct": 29.2,
+      "cagr_pct": 3.1,
+      "max_drawdown_pct": 7.9,
+      "sharpe": 0.68,
+      "calmar": 0.4,
+      "trades": 120,
+      "trades_per_year": 14.4,
+      "round_trips": 24,
+      "win_rate_pct": 38.0,
+      "fees_paid": 6.15,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 33.7,
+      "cagr_pct": 4.7,
+      "max_drawdown_pct": 7.9,
+      "sharpe": 0.99,
+      "calmar": 0.6,
+      "trades": 94,
+      "trades_per_year": 14.8,
+      "round_trips": 18,
+      "win_rate_pct": 44.0,
+      "fees_paid": 4.18,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -3.5,
+      "cagr_pct": -1.7,
+      "max_drawdown_pct": 7.7,
+      "sharpe": -0.36,
+      "calmar": -0.23,
+      "trades": 26,
+      "trades_per_year": 13.0,
+      "round_trips": 6,
+      "win_rate_pct": 17.0,
+      "fees_paid": 1.97,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "blend_vol20": {
+     "label": "B+D: blend + sizing",
+     "whole": {
+      "total_return_pct": 28.5,
+      "cagr_pct": 3.1,
+      "max_drawdown_pct": 8.0,
+      "sharpe": 0.68,
+      "calmar": 0.38,
+      "trades": 175,
+      "trades_per_year": 21.0,
+      "round_trips": 28,
+      "win_rate_pct": 21.0,
+      "fees_paid": 6.37,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 34.0,
+      "cagr_pct": 4.7,
+      "max_drawdown_pct": 7.1,
+      "sharpe": 1.02,
+      "calmar": 0.66,
+      "trades": 131,
+      "trades_per_year": 20.7,
+      "round_trips": 20,
+      "win_rate_pct": 25.0,
+      "fees_paid": 4.08,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -4.2,
+      "cagr_pct": -2.1,
+      "max_drawdown_pct": 8.0,
+      "sharpe": -0.46,
+      "calmar": -0.26,
+      "trades": 44,
+      "trades_per_year": 22.0,
+      "round_trips": 8,
+      "win_rate_pct": 12.0,
+      "fees_paid": 2.29,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "blend_vol20_brake": {
+     "label": "B+C+D: blend + sizing + account loss brake",
+     "whole": {
+      "total_return_pct": 28.5,
+      "cagr_pct": 3.1,
+      "max_drawdown_pct": 8.0,
+      "sharpe": 0.68,
+      "calmar": 0.38,
+      "trades": 175,
+      "trades_per_year": 21.0,
+      "round_trips": 28,
+      "win_rate_pct": 21.0,
+      "fees_paid": 6.37,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 34.0,
+      "cagr_pct": 4.7,
+      "max_drawdown_pct": 7.1,
+      "sharpe": 1.02,
+      "calmar": 0.66,
+      "trades": 131,
+      "trades_per_year": 20.7,
+      "round_trips": 20,
+      "win_rate_pct": 25.0,
+      "fees_paid": 4.08,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -4.2,
+      "cagr_pct": -2.1,
+      "max_drawdown_pct": 8.0,
+      "sharpe": -0.46,
+      "calmar": -0.26,
+      "trades": 44,
+      "trades_per_year": 22.0,
+      "round_trips": 8,
+      "win_rate_pct": 12.0,
+      "fees_paid": 2.29,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "chandelier": {
+     "label": "C: 200-day entry, trailing-stop exit",
+     "whole": {
+      "total_return_pct": 121.5,
+      "cagr_pct": 10.0,
+      "max_drawdown_pct": 47.2,
+      "sharpe": 0.48,
+      "calmar": 0.21,
+      "trades": 166,
+      "trades_per_year": 19.9,
+      "round_trips": 83,
+      "win_rate_pct": 41.0,
+      "fees_paid": 118.67,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 204.8,
+      "cagr_pct": 19.2,
+      "max_drawdown_pct": 37.9,
+      "sharpe": 0.73,
+      "calmar": 0.51,
+      "trades": 127,
+      "trades_per_year": 20.1,
+      "round_trips": 63,
+      "win_rate_pct": 46.0,
+      "fees_paid": 84.04,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -27.6,
+      "cagr_pct": -14.9,
+      "max_drawdown_pct": 38.0,
+      "sharpe": -0.64,
+      "calmar": -0.39,
+      "trades": 39,
+      "trades_per_year": 19.5,
+      "round_trips": 20,
+      "win_rate_pct": 25.0,
+      "fees_paid": 34.63,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "blend_vol20_veto": {
+     "label": "Review layer stand-in: B+D + turmoil veto",
+     "whole": {
+      "total_return_pct": 28.1,
+      "cagr_pct": 3.0,
+      "max_drawdown_pct": 8.0,
+      "sharpe": 0.67,
+      "calmar": 0.38,
+      "trades": 176,
+      "trades_per_year": 21.1,
+      "round_trips": 29,
+      "win_rate_pct": 24.0,
+      "fees_paid": 6.36,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 33.6,
+      "cagr_pct": 4.7,
+      "max_drawdown_pct": 7.1,
+      "sharpe": 1.02,
+      "calmar": 0.66,
+      "trades": 132,
+      "trades_per_year": 20.8,
+      "round_trips": 21,
+      "win_rate_pct": 29.0,
+      "fees_paid": 4.08,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -4.2,
+      "cagr_pct": -2.1,
+      "max_drawdown_pct": 8.0,
+      "sharpe": -0.46,
+      "calmar": -0.27,
+      "trades": 44,
+      "trades_per_year": 22.0,
+      "round_trips": 8,
+      "win_rate_pct": 12.0,
+      "fees_paid": 2.28,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    }
+   },
+   "crashes": {
+    "hold": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -3.0,
+       "worst_drop_pct": 10.7
+      },
+      "2022 bear year": {
+       "return_pct": -44.9,
+       "worst_drop_pct": 46.6
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 8.4,
+      "worst_pct": -50.6,
+      "lost_10pct_or_more_share": 28.0
+     }
+    },
+    "trend200": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -6.9,
+       "worst_drop_pct": 9.2
+      },
+      "2022 bear year": {
+       "return_pct": -9.7,
+       "worst_drop_pct": 11.0
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 8.0,
+      "worst_pct": -22.8,
+      "lost_10pct_or_more_share": 17.0
+     }
+    },
+    "trend200_vol40": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -3.6,
+       "worst_drop_pct": 4.7
+      },
+      "2022 bear year": {
+       "return_pct": -4.2,
+       "worst_drop_pct": 4.7
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 7.3,
+      "worst_pct": -12.0,
+      "lost_10pct_or_more_share": 4.0
+     }
+    },
+    "blend": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -7.9,
+       "worst_drop_pct": 10.1
+      },
+      "2022 bear year": {
+       "return_pct": -17.0,
+       "worst_drop_pct": 18.7
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 7.2,
+      "worst_pct": -27.3,
+      "lost_10pct_or_more_share": 13.0
+     }
+    },
+    "trend200_vol20": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -2.2,
+       "worst_drop_pct": 2.7
+      },
+      "2022 bear year": {
+       "return_pct": -1.1,
+       "worst_drop_pct": 1.2
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 2.1,
+      "worst_pct": -3.8,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "blend_vol20": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -1.8,
+       "worst_drop_pct": 2.4
+      },
+      "2022 bear year": {
+       "return_pct": -2.1,
+       "worst_drop_pct": 2.2
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 1.6,
+      "worst_pct": -3.8,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "blend_vol20_brake": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -1.8,
+       "worst_drop_pct": 2.4
+      },
+      "2022 bear year": {
+       "return_pct": -2.1,
+       "worst_drop_pct": 2.2
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 1.6,
+      "worst_pct": -3.8,
+      "lost_10pct_or_more_share": 0.0
+     }
+    },
+    "chandelier": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -2.4,
+       "worst_drop_pct": 5.3
+      },
+      "2022 bear year": {
+       "return_pct": -10.8,
+       "worst_drop_pct": 10.8
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 3.5,
+      "worst_pct": -32.6,
+      "lost_10pct_or_more_share": 24.0
+     }
+    },
+    "blend_vol20_veto": {
+     "windows": {
+      "2008 crash": null,
+      "2020 Covid drop": {
+       "return_pct": -2.0,
+       "worst_drop_pct": 2.5
+      },
+      "2022 bear year": {
+       "return_pct": -2.0,
+       "worst_drop_pct": 2.2
+      }
+     },
+     "rolling_year": {
+      "periods": 89,
+      "median_pct": 1.6,
+      "worst_pct": -3.8,
+      "lost_10pct_or_more_share": 0.0
+     }
+    }
+   },
+   "double_costs": {
+    "trend200": {
+     "whole": {
+      "total_return_pct": 156.8,
+      "cagr_pct": 12.0,
+      "max_drawdown_pct": 35.8,
+      "sharpe": 0.56,
+      "calmar": 0.33,
+      "trades": 44,
+      "trades_per_year": 5.3,
+      "round_trips": 22,
+      "win_rate_pct": 55.0,
+      "fees_paid": 54.57,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 207.7,
+      "cagr_pct": 19.4,
+      "max_drawdown_pct": 35.8,
+      "sharpe": 0.78,
+      "calmar": 0.54,
+      "trades": 34,
+      "trades_per_year": 5.4,
+      "round_trips": 16,
+      "win_rate_pct": 56.0,
+      "fees_paid": 34.5,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -17.0,
+      "cagr_pct": -8.9,
+      "max_drawdown_pct": 35.4,
+      "sharpe": -0.29,
+      "calmar": -0.25,
+      "trades": 10,
+      "trades_per_year": 5.0,
+      "round_trips": 6,
+      "win_rate_pct": 50.0,
+      "fees_paid": 20.06,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "blend_vol20": {
+     "whole": {
+      "total_return_pct": 27.0,
+      "cagr_pct": 2.9,
+      "max_drawdown_pct": 8.0,
+      "sharpe": 0.65,
+      "calmar": 0.36,
+      "trades": 175,
+      "trades_per_year": 21.0,
+      "round_trips": 28,
+      "win_rate_pct": 21.0,
+      "fees_paid": 12.48,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 32.8,
+      "cagr_pct": 4.6,
+      "max_drawdown_pct": 7.1,
+      "sharpe": 1.0,
+      "calmar": 0.64,
+      "trades": 131,
+      "trades_per_year": 20.7,
+      "round_trips": 20,
+      "win_rate_pct": 25.0,
+      "fees_paid": 8.04,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -4.4,
+      "cagr_pct": -2.2,
+      "max_drawdown_pct": 8.0,
+      "sharpe": -0.49,
+      "calmar": -0.28,
+      "trades": 44,
+      "trades_per_year": 22.0,
+      "round_trips": 8,
+      "win_rate_pct": 12.0,
+      "fees_paid": 4.44,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    },
+    "blend_vol20_brake": {
+     "whole": {
+      "total_return_pct": 27.0,
+      "cagr_pct": 2.9,
+      "max_drawdown_pct": 8.0,
+      "sharpe": 0.65,
+      "calmar": 0.36,
+      "trades": 175,
+      "trades_per_year": 21.0,
+      "round_trips": 28,
+      "win_rate_pct": 21.0,
+      "fees_paid": 12.48,
+      "years": 8.3,
+      "from": "2018-09-01",
+      "to": "2027-01-02"
+     },
+     "older": {
+      "total_return_pct": 32.8,
+      "cagr_pct": 4.6,
+      "max_drawdown_pct": 7.1,
+      "sharpe": 1.0,
+      "calmar": 0.64,
+      "trades": 131,
+      "trades_per_year": 20.7,
+      "round_trips": 20,
+      "win_rate_pct": 25.0,
+      "fees_paid": 8.04,
+      "years": 6.3,
+      "from": "2018-09-01",
+      "to": "2024-12-31"
+     },
+     "holdout": {
+      "total_return_pct": -4.4,
+      "cagr_pct": -2.2,
+      "max_drawdown_pct": 8.0,
+      "sharpe": -0.49,
+      "calmar": -0.28,
+      "trades": 44,
+      "trades_per_year": 22.0,
+      "round_trips": 8,
+      "win_rate_pct": 12.0,
+      "fees_paid": 4.44,
+      "years": 2.0,
+      "from": "2025-01-01",
+      "to": "2027-01-02"
+     }
+    }
+   },
+   "luck": {
+    "shuffles": 0,
+    "rules": {
+     "trend200": {
+      "real_edge": 0.2,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     },
+     "trend200_vol40": {
+      "real_edge": 0.21,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     },
+     "blend_vol20": {
+      "real_edge": 0.24,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     },
+     "blend_vol20_brake": {
+      "real_edge": 0.24,
+      "fake_edge_median": null,
+      "fake_beat_real": 0
+     }
+    }
+   }
+  }
+ },
+ "errors": [],
+ "balance": 1000.0,
+ "fee_cap": 0.02
+}
