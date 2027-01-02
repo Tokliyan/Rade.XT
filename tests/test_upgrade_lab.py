@@ -79,3 +79,17 @@ def test_event_lab_no_peeking_and_hold_length():
     flag.iloc[10] = True
     w = ev.hold_weights(flag, 20)
     assert w.sum() == 20 and w.iloc[10] == 1 and w.iloc[30] == 0
+
+
+def test_trend_lab_rules_no_peeking_and_hold_sim():
+    import trend_lab as tl
+    rng = np.random.default_rng(5)
+    idx = pd.bdate_range("2015-01-01", periods=900)
+    p = 100 * np.exp(np.cumsum(rng.normal(0.0004, 0.012, 900)))
+    df = pd.DataFrame({"open": p, "high": p * 1.01, "low": p * 0.99, "close": p}, index=idx)
+    df2 = df.copy()
+    df2.iloc[700:, :] *= 2.0
+    for k, (_, rule, _) in tl.RULES.items():
+        assert np.allclose(rule(df).iloc[:695].to_numpy(), rule(df2).iloc[:695].to_numpy()), k
+    eq, tr = tl.simulate({"SPY": df}, tl.RULES["hold"][1], idx[300])
+    assert len(tr) == 1 and eq.iloc[-1] > 0

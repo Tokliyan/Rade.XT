@@ -1,0 +1,56 @@
+name: Trend Lab
+
+# Paper research only (research/upgrade_lab/trend_lab.py): the seven trend-following
+# tests (A-G) on 12 markets with real costs, against just holding. No secrets, no
+# Supabase, never changes the live agents. Manual only.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt pytest
+      - name: Self-tests
+        run: python -m pytest -q tests/test_upgrade_lab.py
+      - name: Run the lab
+        run: |
+          python research/upgrade_lab/trend_lab.py --out research/upgrade_lab/results
+          cat research/upgrade_lab/results/trend_lab.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trend-lab
+          path: research/upgrade_lab/results/
+
+  commit:
+    needs: lab
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: trend-lab
+          path: research/upgrade_lab/results/
+      - name: Commit results
+        run: |
+          git config user.name "rade-xt-research"
+          git config user.email "research@users.noreply.github.com"
+          git add research/upgrade_lab/results
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Trend lab: results"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
