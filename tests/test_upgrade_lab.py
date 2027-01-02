@@ -62,3 +62,20 @@ def test_metrics_basic():
     m = lab.metrics(eq, tr)
     assert m["max_drawdown_pct"] == 0.0
     assert m["total_return_pct"] > 9
+
+
+def test_event_lab_no_peeking_and_hold_length():
+    import event_lab as ev
+    rng = np.random.default_rng(3)
+    idx = pd.bdate_range("2020-01-01", periods=400)
+    p = 100 * np.exp(np.cumsum(rng.normal(0, 0.01, 400)))
+    v = rng.lognormal(10, 0.6, 400)
+    df = pd.DataFrame({"open": p, "high": p, "low": p, "close": p, "volume": v}, index=idx)
+    df2 = df.copy()
+    df2.iloc[300:, :] *= 5.0
+    for k in ev.events(df):
+        assert (ev.events(df)[k].iloc[:300] == ev.events(df2)[k].iloc[:300]).all(), k
+    flag = pd.Series(False, index=idx)
+    flag.iloc[10] = True
+    w = ev.hold_weights(flag, 20)
+    assert w.sum() == 20 and w.iloc[10] == 1 and w.iloc[30] == 0
