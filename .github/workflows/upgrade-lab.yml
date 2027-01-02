@@ -1,0 +1,61 @@
+name: Upgrade Lab
+
+# Paper research only (research/upgrade_lab/run_lab.py): reads each agent's
+# paper trades from Supabase (read-only) and replays simple daily rules on long
+# Yahoo histories with real costs, against just holding. Never places orders,
+# never writes to Supabase, never changes the live agents, their settings, the
+# dashboard or the paper/live switch. Manual only.
+
+on:
+  workflow_dispatch: {}
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: pip install -r requirements.txt pytest
+      - name: Self-tests
+        run: python -m pytest -q tests/test_upgrade_lab.py
+      - name: Run the lab
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          python research/upgrade_lab/run_lab.py --out research/upgrade_lab/results
+          cat research/upgrade_lab/results/lab.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: upgrade-lab
+          path: research/upgrade_lab/results/
+
+  commit:
+    needs: lab
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: upgrade-lab
+          path: research/upgrade_lab/results/
+      - name: Commit results
+        run: |
+          git config user.name "rade-xt-research"
+          git config user.email "research@users.noreply.github.com"
+          git add research/upgrade_lab/results
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Upgrade lab: results"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
