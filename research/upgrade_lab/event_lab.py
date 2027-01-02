@@ -48,6 +48,13 @@ import run_lab as lab  # noqa: E402
 
 WATCHLIST = ["CBA.AX", "BHP.AX", "CSL.AX", "NAB.AX", "WBC.AX", "ANZ.AX", "WES.AX", "MQG.AX",
              "FMG.AX", "RIO.AX", "TLS.AX", "WOW.AX", "GMG.AX", "TCL.AX", "WDS.AX"]
+WATCHLISTS = {
+    "asx": WATCHLIST,
+    # 15 big US stocks across sectors (today's giants: hindsight, as with the ASX list)
+    "us": ["AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "JPM", "JNJ", "XOM", "PG",
+           "V", "UNH", "HD", "KO", "WMT"],
+}
+TITLES = {"asx": "15 big ASX stocks", "us": "15 big US stocks"}
 HOLD_DAYS = 20
 SPIKE = 2.0
 VOL_DAYS = 30
@@ -191,8 +198,8 @@ def portfolio(data, all_events, kind, start, starts):
 
 
 def write_md(res, path):
-    L = [f"# Event lab: step 1 of the AI research team idea ({res['generated_utc']} UTC)", "",
-         "Paper research only. 15 big ASX stocks, daily Yahoo prices (dividends included). "
+    L = [f"# Event lab: step 1 of the AI research team idea, {res.get('title', '15 big ASX stocks')} ({res['generated_utc']} UTC)", "",
+         f"Paper research only. {res.get('title', '15 big ASX stocks')}, daily Yahoo prices (dividends included). "
          f"Volume spike = at least {SPIKE:g}x the previous {VOL_DAYS}-day average. Every event is bought at the next "
          f"day's open and held {HOLD_DAYS} trading days. Costs $3 a trade + 0.05% spread on a $10,000 account split 15 ways "
          f"(a round trip costs about 1%). Holdout = {lab.HOLDOUT_START} to today.", "",
@@ -224,12 +231,15 @@ def write_md(res, path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "results"))
+    ap.add_argument("--market", choices=sorted(WATCHLISTS), default="asx")
     args = ap.parse_args()
+    watch = WATCHLISTS[args.market]
+    suffix = "" if args.market == "asx" else f"_{args.market}"
     os.makedirs(args.out, exist_ok=True)
     res = {"generated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"), "paper_only": True,
-           "watchlist": WATCHLIST, "errors": []}
+           "market": args.market, "title": TITLES[args.market], "watchlist": watch, "errors": []}
     data, earn = {}, {}
-    for s in WATCHLIST:
+    for s in watch:
         try:
             data[s] = fetch(s)
         except Exception as e:
@@ -251,10 +261,10 @@ def main():
     start = min(starts.values())
     res["portfolio_start"] = start.strftime("%Y-%m-%d")
     res["portfolio"] = {k: portfolio(data, all_events, k, start, starts) for k in kinds}
-    with open(os.path.join(args.out, "event_lab.json"), "w") as fh:
+    with open(os.path.join(args.out, f"event_lab{suffix}.json"), "w") as fh:
         json.dump(res, fh, indent=1, default=str)
-    write_md(res, os.path.join(args.out, "event_lab.md"))
-    print(open(os.path.join(args.out, "event_lab.md")).read())
+    write_md(res, os.path.join(args.out, f"event_lab{suffix}.md"))
+    print(open(os.path.join(args.out, f"event_lab{suffix}.md")).read())
 
 
 if __name__ == "__main__":
